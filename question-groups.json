@@ -1,0 +1,1002 @@
+{
+  "generated_from": "questions.json",
+  "method": "Cùng nguyên mẫu: prompt sau chuẩn hóa giống nhau. Gần giống: SequenceMatcher >= 0.88 và token overlap >= 0.75, loại các câu đã thuộc nhóm nguyên mẫu.",
+  "stats": {
+    "questions": 600,
+    "same_stem_groups": 35,
+    "near_groups": 48,
+    "similar_groups": 83,
+    "flagged_questions": 241,
+    "with_images": 318
+  },
+  "groups": [
+    {
+      "id": "S001",
+      "type": "same-stem",
+      "question_ids": [
+        346,
+        354,
+        358,
+        359,
+        431,
+        465,
+        467,
+        469,
+        475
+      ],
+      "score": 1.0,
+      "label": "Biển này có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S002",
+      "type": "same-stem",
+      "question_ids": [
+        334,
+        335,
+        417,
+        418,
+        419,
+        420,
+        423,
+        425
+      ],
+      "score": 1.0,
+      "label": "Biển báo này có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S003",
+      "type": "same-stem",
+      "question_ids": [
+        487,
+        488,
+        489,
+        490,
+        504,
+        520,
+        534
+      ],
+      "score": 1.0,
+      "label": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S004",
+      "type": "same-stem",
+      "question_ids": [
+        491,
+        516,
+        575,
+        576,
+        585,
+        586
+      ],
+      "score": 1.0,
+      "label": "Xe nào phải nhường đường trong trường hợp này?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S005",
+      "type": "same-stem",
+      "question_ids": [
+        567,
+        568,
+        583,
+        584,
+        589,
+        593
+      ],
+      "score": 1.0,
+      "label": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S006",
+      "type": "same-stem",
+      "question_ids": [
+        572,
+        573,
+        574,
+        582,
+        587,
+        590
+      ],
+      "score": 1.0,
+      "label": "Bạn xử lý như thế nào trong trường hợp này?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S007",
+      "type": "same-stem",
+      "question_ids": [
+        227,
+        228,
+        229,
+        230,
+        231
+      ],
+      "score": 1.0,
+      "label": "Khi động cơ xe ô tô đã khởi động, bảng đồng hồ xuất hiện ký hiệu như hình vẽ dưới đây là báo hiệu tình trạng gì của xe ô tô?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S008",
+      "type": "same-stem",
+      "question_ids": [
+        286,
+        287,
+        288,
+        289
+      ],
+      "score": 1.0,
+      "label": "Khi động cơ ô tô đã khởi động, bảng đồng hồ xuất hiện ký hiệu như hình vẽ dưới đây, báo hiệu tình trạng như thế nào của xe ô tô?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S009",
+      "type": "same-stem",
+      "question_ids": [
+        493,
+        494,
+        533,
+        551
+      ],
+      "score": 1.0,
+      "label": "Thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S010",
+      "type": "same-stem",
+      "question_ids": [
+        495,
+        498,
+        517,
+        525
+      ],
+      "score": 1.0,
+      "label": "Xe nào được quyền đi trước trong trường hợp này?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S011",
+      "type": "same-stem",
+      "question_ids": [
+        366,
+        421,
+        460
+      ],
+      "score": 1.0,
+      "label": "Biển báo dưới đây có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S012",
+      "type": "same-stem",
+      "question_ids": [
+        523,
+        524,
+        535
+      ],
+      "score": 1.0,
+      "label": "Những hướng nào xe ô tô tải được phép đi?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S013",
+      "type": "same-stem",
+      "question_ids": [
+        543,
+        548,
+        566
+      ],
+      "score": 1.0,
+      "label": "Trong hình dưới, những xe nào vi phạm quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S014",
+      "type": "same-stem",
+      "question_ids": [
+        560,
+        562,
+        563
+      ],
+      "score": 1.0,
+      "label": "Các xe đi theo hướng mũi tên, xe nào vi phạm quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S015",
+      "type": "same-stem",
+      "question_ids": [
+        36,
+        37
+      ],
+      "score": 1.0,
+      "label": "Khi gặp hiệu lệnh điều khiển của Cảnh sát giao thông như hình dưới đây thì người tham gia giao thông đường bộ phải đi như thế nào là đúng quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S016",
+      "type": "same-stem",
+      "question_ids": [
+        64,
+        65
+      ],
+      "score": 1.0,
+      "label": "Khi điều khiển xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy, những hành vi nào sau đây không được phép?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S017",
+      "type": "same-stem",
+      "question_ids": [
+        107,
+        165
+      ],
+      "score": 1.0,
+      "label": "Người điều khiển phương tiện tham gia giao thông đường bộ phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn trong các trường hợp nào dưới đây?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S018",
+      "type": "same-stem",
+      "question_ids": [
+        297,
+        298
+      ],
+      "score": 1.0,
+      "label": "Trên xe ô tô có trang bị thiết bị như hình vẽ dưới đây, dùng để làm gì?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S019",
+      "type": "same-stem",
+      "question_ids": [
+        303,
+        343
+      ],
+      "score": 1.0,
+      "label": "Biển nào cấm máy kéo?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S020",
+      "type": "same-stem",
+      "question_ids": [
+        339,
+        446
+      ],
+      "score": 1.0,
+      "label": "Biển số 3 có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S021",
+      "type": "same-stem",
+      "question_ids": [
+        382,
+        388
+      ],
+      "score": 1.0,
+      "label": "Biển nào báo hiệu \"Giao nhau với đường không ưu tiên\"?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S022",
+      "type": "same-stem",
+      "question_ids": [
+        383,
+        386
+      ],
+      "score": 1.0,
+      "label": "Biển nào báo hiệu \"Giao nhau với đường ưu tiên\"?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S023",
+      "type": "same-stem",
+      "question_ids": [
+        389,
+        396
+      ],
+      "score": 1.0,
+      "label": "Biển nào báo hiệu \"Đường hai chiều\"?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S024",
+      "type": "same-stem",
+      "question_ids": [
+        392,
+        393
+      ],
+      "score": 1.0,
+      "label": "Biển nào báo hiệu \"Đường đôi\"?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S025",
+      "type": "same-stem",
+      "question_ids": [
+        395,
+        397
+      ],
+      "score": 1.0,
+      "label": "Biển nào báo hiệu \"Giao nhau với đường hai chiều\"?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S026",
+      "type": "same-stem",
+      "question_ids": [
+        445,
+        458
+      ],
+      "score": 1.0,
+      "label": "Biển số 1 có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S027",
+      "type": "same-stem",
+      "question_ids": [
+        462,
+        463
+      ],
+      "score": 1.0,
+      "label": "Tại đoạn đường có cắm biển dưới đây, xe tải và xe khách có được phép đi vào không?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S028",
+      "type": "same-stem",
+      "question_ids": [
+        480,
+        481
+      ],
+      "score": 1.0,
+      "label": "Các vạch dưới đây có tác dụng như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S029",
+      "type": "same-stem",
+      "question_ids": [
+        484,
+        485
+      ],
+      "score": 1.0,
+      "label": "Vạch dưới đây có ý nghĩa như thế nào?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S030",
+      "type": "same-stem",
+      "question_ids": [
+        503,
+        561
+      ],
+      "score": 1.0,
+      "label": "Các xe đi theo hướng mũi tên, những xe nào vi phạm quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S031",
+      "type": "same-stem",
+      "question_ids": [
+        508,
+        509
+      ],
+      "score": 1.0,
+      "label": "Xe nào đỗ vi phạm quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S032",
+      "type": "same-stem",
+      "question_ids": [
+        513,
+        531
+      ],
+      "score": 1.0,
+      "label": "Xe nào vượt đúng quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S033",
+      "type": "same-stem",
+      "question_ids": [
+        541,
+        546
+      ],
+      "score": 1.0,
+      "label": "Xe nào phải nhường đường là đúng quy tắc giao thông?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S034",
+      "type": "same-stem",
+      "question_ids": [
+        570,
+        571
+      ],
+      "score": 1.0,
+      "label": "Xe của bạn được đi theo hướng nào trong trường hợp này?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "S035",
+      "type": "same-stem",
+      "question_ids": [
+        588,
+        591
+      ],
+      "score": 1.0,
+      "label": "Xe nào được đi trước trong trường hợp này?",
+      "note": "Cùng nguyên mẫu câu hỏi; bắt buộc đối chiếu hình và đáp án."
+    },
+    {
+      "id": "N001",
+      "type": "similar-stem",
+      "question_ids": [
+        124,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "score": 0.88,
+      "label": "Người có Giấy phép lái xe mô tô hạng A1 không được phép điều khiển loại xe nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N002",
+      "type": "similar-stem",
+      "question_ids": [
+        507,
+        511,
+        512,
+        519,
+        521,
+        539
+      ],
+      "score": 0.88,
+      "label": "Theo hướng mũi tên, những hướng nào xe gắn máy được phép đi?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N003",
+      "type": "similar-stem",
+      "question_ids": [
+        206,
+        212,
+        213,
+        219,
+        252
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển xe mô tô tay ga xuống đường dốc dài, độ dốc cao, người lái xe cần thực hiện các thao tác nào dưới đây để bảo đảm an toàn?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N004",
+      "type": "similar-stem",
+      "question_ids": [
+        302,
+        310,
+        311,
+        314,
+        316
+      ],
+      "score": 0.88,
+      "label": "Biển nào cấm xe ô tô tải?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N005",
+      "type": "similar-stem",
+      "question_ids": [
+        153,
+        154,
+        155,
+        156
+      ],
+      "score": 0.88,
+      "label": "Trên đường bộ ngoài khu vực đông dân cư, đường hai chiều hoặc đường một chiều có một làn xe cơ giới (trừ đường cao tốc), loại xe nào dưới đây được tham gia giao thông với tốc độ khai thác tối đa cho phép là 80 km/h?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N006",
+      "type": "similar-stem",
+      "question_ids": [
+        158,
+        159,
+        160,
+        161
+      ],
+      "score": 0.88,
+      "label": "Khi tham gia giao thông trên đoạn đường không có biển báo \"Cự ly tối thiểu giữa hai xe\", trong điều kiện mặt đường khô ráo, không có sương mù, mặt đường không trơn trượt, địa hình bằng phẳng, đường thẳng, tầm nhìn bảo đảm, xe cơ giới đang chạy với tốc độ từ trên 80 km/h đến 100 km/h, người lái xe phải giữ khoảng cách an toàn với xe đang chạy liền trước tối thiểu là bao nhiêu?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N007",
+      "type": "similar-stem",
+      "question_ids": [
+        291,
+        292,
+        293,
+        294
+      ],
+      "score": 0.88,
+      "label": "Ắc quy được trang bị trên xe ô tô có tác dụng gì dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N008",
+      "type": "similar-stem",
+      "question_ids": [
+        7,
+        14,
+        15
+      ],
+      "score": 0.88,
+      "label": "Người lái xe được hiểu như thế nào là đúng?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N009",
+      "type": "similar-stem",
+      "question_ids": [
+        70,
+        71,
+        72
+      ],
+      "score": 0.88,
+      "label": "Người lái xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy không được thực hiện các hành vi nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N010",
+      "type": "similar-stem",
+      "question_ids": [
+        150,
+        151,
+        152
+      ],
+      "score": 0.88,
+      "label": "Trên đường bộ ngoài khu vực đông dân cư, đường đôi hoặc đường một chiều có từ hai làn xe cơ giới trở lên (trừ đường cao tốc) loại xe nào dưới đây được tham gia giao thông với tốc độ khai thác tối đa cho phép là 80 km/h?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N011",
+      "type": "similar-stem",
+      "question_ids": [
+        220,
+        221,
+        222
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển xe ô tô tự đổ, người lái xe cần chú ý những điểm gì để bảo đảm an toàn?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N012",
+      "type": "similar-stem",
+      "question_ids": [
+        369,
+        428,
+        429
+      ],
+      "score": 0.88,
+      "label": "Biển nào báo hiệu \"Đường dành cho xe thô sơ\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N013",
+      "type": "similar-stem",
+      "question_ids": [
+        377,
+        379,
+        422
+      ],
+      "score": 0.88,
+      "label": "Hai biển này có ý nghĩa như thế nào?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N014",
+      "type": "similar-stem",
+      "question_ids": [
+        407,
+        415,
+        416
+      ],
+      "score": 0.88,
+      "label": "Biển nào sau đây là biển \"Lề đường nguy hiểm\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N015",
+      "type": "similar-stem",
+      "question_ids": [
+        8,
+        9
+      ],
+      "score": 0.88,
+      "label": "Trong nhóm các phương tiện giao thông đường bộ dưới đây, nhóm phương tiện nào là xe cơ giới?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N016",
+      "type": "similar-stem",
+      "question_ids": [
+        19,
+        28
+      ],
+      "score": 0.88,
+      "label": "Hành vi nào dưới đây bị nghiêm cấm?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N017",
+      "type": "similar-stem",
+      "question_ids": [
+        23,
+        25
+      ],
+      "score": 0.88,
+      "label": "Hành vi của người điều khiển xe ô tô và các loại xe tương tự khi tham gia giao thông đường bộ mà trong cơ thể có chất ma túy thì bị áp dụng hình thức xử phạt vi phạm hành chính nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N018",
+      "type": "similar-stem",
+      "question_ids": [
+        32,
+        52
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển phương tiện tham gia giao thông, những hành vi nào dưới đây bị nghiêm cấm?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N019",
+      "type": "similar-stem",
+      "question_ids": [
+        54,
+        313
+      ],
+      "score": 0.88,
+      "label": "Nơi nào cấm quay đầu xe?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N020",
+      "type": "similar-stem",
+      "question_ids": [
+        59,
+        62
+      ],
+      "score": 0.88,
+      "label": "Người điều khiển phương tiện tham gia giao thông không được dừng xe, đỗ xe ở những vị trí nào sau đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N021",
+      "type": "similar-stem",
+      "question_ids": [
+        81,
+        82
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển xe chạy trên đường, biết có xe sau xin vượt, nếu đủ điều kiện an toàn người điều khiển phương tiện phải làm gì?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N022",
+      "type": "similar-stem",
+      "question_ids": [
+        92,
+        93
+      ],
+      "score": 0.88,
+      "label": "Tại nơi đường giao nhau có báo hiệu đi theo vòng xuyến, người lái xe phải nhường đường như thế nào là đúng quy tắc giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N023",
+      "type": "similar-stem",
+      "question_ids": [
+        97,
+        98
+      ],
+      "score": 0.88,
+      "label": "Khi đang lái xe, phía trước có một xe Cảnh sát giao thông không phát tín hiệu ưu tiên, người lái xe có được phép vượt hay không?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N024",
+      "type": "similar-stem",
+      "question_ids": [
+        120,
+        122
+      ],
+      "score": 0.88,
+      "label": "Theo quy định về độ tuổi, người lái xe ô tô chở người (kể cả xe buýt) trên 29 chỗ (không kể chỗ của người lái xe); xe ô tô chở người giường nằm; các loại xe ô tô chở người quy định cho giấy phép lái xe hạng D kéo rơ moóc có khối lượng toàn bộ theo thiết kế đến 750 kg phải đủ bao nhiêu tuổi trở lên?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N025",
+      "type": "similar-stem",
+      "question_ids": [
+        136,
+        137
+      ],
+      "score": 0.88,
+      "label": "Người tập lái xe ô tô khi tham gia giao thông đường bộ phải bảo đảm các điều kiện nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N026",
+      "type": "similar-stem",
+      "question_ids": [
+        147,
+        148
+      ],
+      "score": 0.88,
+      "label": "Trên đường bộ (trừ đường cao tốc) trong khu vực đông dân cư, đường hai chiều hoặc đường một chiều có một làn xe cơ giới, loại xe nào dưới đây được tham gia giao thông với tốc độ khai thác tối đa cho phép là 50 km/h?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N027",
+      "type": "similar-stem",
+      "question_ids": [
+        171,
+        172
+      ],
+      "score": 0.88,
+      "label": "Thời gian lái xe liên tục của người lái xe ô tô kinh doanh vận tải được quy định như thế nào để bảo đảm an toàn giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N028",
+      "type": "similar-stem",
+      "question_ids": [
+        190,
+        191
+      ],
+      "score": 0.88,
+      "label": "Người lái xe có văn hóa giao thông khi tham gia giao thông phải tuân thủ những quy định nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N029",
+      "type": "similar-stem",
+      "question_ids": [
+        216,
+        217
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển xe ô tô rẽ phải, người lái xe cần thực hiện các thao tác nào để bảo đảm an toàn?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N030",
+      "type": "similar-stem",
+      "question_ids": [
+        248,
+        249
+      ],
+      "score": 0.88,
+      "label": "Khi điều khiển xe ô tô nhập vào đường cao tốc người lái xe cần thực hiện như thế nào dưới đây để bảo đảm an toàn giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N031",
+      "type": "similar-stem",
+      "question_ids": [
+        273,
+        274
+      ],
+      "score": 0.88,
+      "label": "Ống xả lắp trên xe ô tô phải bảo đảm yêu cầu an toàn kỹ thuật nào dưới đây?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N032",
+      "type": "similar-stem",
+      "question_ids": [
+        281,
+        282
+      ],
+      "score": 0.88,
+      "label": "Hãy nêu công dụng ly hợp (côn) của xe ô tô?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N033",
+      "type": "similar-stem",
+      "question_ids": [
+        283,
+        284
+      ],
+      "score": 0.88,
+      "label": "Hãy nêu công dụng hệ thống lái của xe ô tô?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N034",
+      "type": "similar-stem",
+      "question_ids": [
+        317,
+        318
+      ],
+      "score": 0.88,
+      "label": "Biển nào cấm các phương tiện rẽ phải?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N035",
+      "type": "similar-stem",
+      "question_ids": [
+        327,
+        328
+      ],
+      "score": 0.88,
+      "label": "Gặp biển nào người lái xe không được đỗ xe vào ngày chẵn?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N036",
+      "type": "similar-stem",
+      "question_ids": [
+        349,
+        350
+      ],
+      "score": 0.88,
+      "label": "Biển nào xe mô tô hai bánh được đi vào?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N037",
+      "type": "similar-stem",
+      "question_ids": [
+        371,
+        374
+      ],
+      "score": 0.88,
+      "label": "Biển nào báo hiệu \"Giao nhau với đường sắt có rào chắn\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N038",
+      "type": "similar-stem",
+      "question_ids": [
+        394,
+        464
+      ],
+      "score": 0.88,
+      "label": "Biển nào báo hiệu \"Kết thúc đường đôi\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N039",
+      "type": "similar-stem",
+      "question_ids": [
+        404,
+        405
+      ],
+      "score": 0.88,
+      "label": "Biển nào sau đây là biển \"Kè, vực sâu bên đường phía bên trái\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N040",
+      "type": "similar-stem",
+      "question_ids": [
+        424,
+        453
+      ],
+      "score": 0.88,
+      "label": "Gặp biển báo này người lái xe phải xử lý thế nào?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N041",
+      "type": "similar-stem",
+      "question_ids": [
+        435,
+        437
+      ],
+      "score": 0.88,
+      "label": "Trong các biển dưới đây biển nào là biển \"Hết tốc độ tối đa cho phép\"?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N042",
+      "type": "similar-stem",
+      "question_ids": [
+        450,
+        451
+      ],
+      "score": 0.88,
+      "label": "Biển nào chỉ dẫn cho người đi bộ sử dụng cầu vượt qua đường?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N043",
+      "type": "similar-stem",
+      "question_ids": [
+        470,
+        471
+      ],
+      "score": 0.88,
+      "label": "Trên đường cao tốc, gặp biển nào thì người lái xe đi theo hướng bên trái để tránh chướng ngại vật?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N044",
+      "type": "similar-stem",
+      "question_ids": [
+        486,
+        565
+      ],
+      "score": 0.88,
+      "label": "Theo hướng mũi tên, xe nào chấp hành đúng quy tắc giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N045",
+      "type": "similar-stem",
+      "question_ids": [
+        492,
+        501
+      ],
+      "score": 0.88,
+      "label": "Trường hợp này xe nào được quyền đi trước?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N046",
+      "type": "similar-stem",
+      "question_ids": [
+        500,
+        553
+      ],
+      "score": 0.88,
+      "label": "Theo tín hiệu đèn, xe nào đi là đúng quy tắc giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N047",
+      "type": "similar-stem",
+      "question_ids": [
+        522,
+        537
+      ],
+      "score": 0.88,
+      "label": "Những hướng nào xe tải được phép đi?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    },
+    {
+      "id": "N048",
+      "type": "similar-stem",
+      "question_ids": [
+        538,
+        554
+      ],
+      "score": 0.88,
+      "label": "Trong hình dưới đây, xe nào chấp hành đúng quy tắc giao thông?",
+      "note": "Câu hỏi có cấu trúc và từ khóa gần giống; dễ nhầm khi học theo từ khóa."
+    }
+  ]
+}
