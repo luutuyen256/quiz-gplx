@@ -7,108 +7,580 @@
       "title": "Giới thiệu chuyên đề Dễ nhầm lẫn",
       "dom_id": "topbar",
       "start": 0.0,
-      "end": 11.76,
-      "duration": 11.76,
-      "mp3": "audio/confusable/c_intro.mp3"
+      "end": 11.8,
+      "duration": 11.8,
+      "mp3": "audio/confusable/c_intro.mp3",
+      "cues": [
+        {
+          "target": "topbar",
+          "text": "Chào bạn. Sau đây là cẩm nang phân tích và mẹo phân biệt mườ...",
+          "start": 0.0,
+          "end": 11.8,
+          "master_start": 0.0,
+          "master_end": 11.8
+        }
+      ]
     },
     {
       "id": "c_dung_do",
       "title": "1. Dừng xe và Đỗ xe",
       "dom_id": "dung-do",
-      "start": 12.46,
-      "end": 53.5,
-      "duration": 41.04,
-      "mp3": "audio/confusable/c_dung_do.mp3"
+      "start": 12.5,
+      "end": 53.48,
+      "duration": 40.98,
+      "mp3": "audio/confusable/c_dung_do.mp3",
+      "cues": [
+        {
+          "target": "dung-do-head",
+          "text": "Chủ đề một. Phân biệt Dừng xe và Đỗ xe.",
+          "start": 0.0,
+          "end": 2.31,
+          "master_start": 12.5,
+          "master_end": 14.81
+        },
+        {
+          "target": "dung-do-intro",
+          "text": "Dừng xe và đỗ xe khác nhau cốt lõi ở hai điểm: thời gian đứn...",
+          "start": 2.59,
+          "end": 9.23,
+          "master_start": 15.09,
+          "master_end": 21.73
+        },
+        {
+          "target": "dung-do-dung",
+          "text": "Dừng xe là trạng thái đứng yên tạm thời của xe trong một kho...",
+          "start": 9.51,
+          "end": 22.02,
+          "master_start": 22.01,
+          "master_end": 34.52
+        },
+        {
+          "target": "dung-do-do",
+          "text": "Đỗ xe là trạng thái đứng yên của phương tiện không giới hạn ...",
+          "start": 22.3,
+          "end": 31.2,
+          "master_start": 34.8,
+          "master_end": 43.7
+        },
+        {
+          "target": "dung-do-traps",
+          "text": "Mẹo giải nhanh câu hỏi: Nếu đề hỏi về dừng xe, phương án nào...",
+          "start": 31.48,
+          "end": 40.98,
+          "master_start": 43.98,
+          "master_end": 53.48
+        }
+      ]
     },
     {
       "id": "c_khai_niem_nguoi",
       "title": "2. Khái niệm về Người trong luật",
       "dom_id": "khai-niem-nguoi",
-      "start": 54.2,
-      "end": 97.6,
-      "duration": 43.4,
-      "mp3": "audio/confusable/c_khai_niem_nguoi.mp3"
+      "start": 54.18,
+      "end": 97.71,
+      "duration": 43.53,
+      "mp3": "audio/confusable/c_khai_niem_nguoi.mp3",
+      "cues": [
+        {
+          "target": "khai-niem-head",
+          "text": "Chủ đề hai. Khái niệm về Người tham gia giao thông, người đi...",
+          "start": 0.0,
+          "end": 5.04,
+          "master_start": 54.18,
+          "master_end": 59.22
+        },
+        {
+          "target": "khai-niem-intro",
+          "text": "Bốn khái niệm này chỉ khác nhau một vài chữ. Hãy chú ý đối t...",
+          "start": 5.32,
+          "end": 10.32,
+          "master_start": 59.5,
+          "master_end": 64.5
+        },
+        {
+          "target": "khai-niem-tham-gia",
+          "text": "Thứ nhất, Người tham gia giao thông: Là khái niệm rộng nhất,...",
+          "start": 10.6,
+          "end": 22.89,
+          "master_start": 64.78,
+          "master_end": 77.07
+        },
+        {
+          "target": "khai-niem-dieu-khien-pt",
+          "text": "Thứ hai, Người điều khiển phương tiện tham gia giao thông: B...",
+          "start": 23.17,
+          "end": 30.73,
+          "master_start": 77.35,
+          "master_end": 84.91
+        },
+        {
+          "target": "khai-niem-lai-xe",
+          "text": "Thứ ba, Người lái xe: Chỉ dùng riêng cho người điều khiển xe...",
+          "start": 31.01,
+          "end": 35.17,
+          "master_start": 85.19,
+          "master_end": 89.35
+        },
+        {
+          "target": "khai-niem-dieu-khien-gt",
+          "text": "Thứ tư, Người điều khiển giao thông: Là cảnh sát giao thông,...",
+          "start": 35.45,
+          "end": 43.53,
+          "master_start": 89.63,
+          "master_end": 97.71
+        }
+      ]
     },
     {
       "id": "c_co_gioi_tho_so",
       "title": "3. Xe cơ giới và Xe thô sơ",
       "dom_id": "co-gioi-tho-so",
-      "start": 98.3,
-      "end": 131.81,
-      "duration": 33.51,
-      "mp3": "audio/confusable/c_co_gioi_tho_so.mp3"
+      "start": 98.41,
+      "end": 131.88,
+      "duration": 33.47,
+      "mp3": "audio/confusable/c_co_gioi_tho_so.mp3",
+      "cues": [
+        {
+          "target": "co-gioi-head",
+          "text": "Chủ đề ba. Phân biệt nhóm Xe cơ giới và Xe thô sơ.",
+          "start": 0.0,
+          "end": 2.91,
+          "master_start": 98.41,
+          "master_end": 101.32
+        },
+        {
+          "target": "co-gioi-co-gioi",
+          "text": "Xe cơ giới bao gồm: xe ô tô, xe mô tô, xe gắn máy, xe bốn bá...",
+          "start": 3.19,
+          "end": 11.87,
+          "master_start": 101.6,
+          "master_end": 110.28
+        },
+        {
+          "target": "co-gioi-tho-so",
+          "text": "Xe thô sơ bao gồm: xe đạp, kể cả xe đạp máy và xe đạp điện; ...",
+          "start": 12.15,
+          "end": 22.03,
+          "master_start": 110.56,
+          "master_end": 120.44
+        },
+        {
+          "target": "co-gioi-traps",
+          "text": "Bẫy cần để ý trong đề thi: Xe đạp điện và xe đạp máy thuộc n...",
+          "start": 22.31,
+          "end": 33.47,
+          "master_start": 120.72,
+          "master_end": 131.88
+        }
+      ]
     },
     {
       "id": "c_con_ma_tuy",
       "title": "4. Nồng độ cồn – Ma túy – Rượu bia",
       "dom_id": "con-ma-tuy",
-      "start": 132.51,
-      "end": 168.94,
-      "duration": 36.43,
-      "mp3": "audio/confusable/c_con_ma_tuy.mp3"
+      "start": 132.58,
+      "end": 168.9,
+      "duration": 36.32,
+      "mp3": "audio/confusable/c_con_ma_tuy.mp3",
+      "cues": [
+        {
+          "target": "con-head",
+          "text": "Chủ đề bốn. Quy định về nồng độ cồn, ma túy và rượu bia.",
+          "start": 0.0,
+          "end": 3.28,
+          "master_start": 132.58,
+          "master_end": 135.86
+        },
+        {
+          "target": "con-intro",
+          "text": "Luật quy định nghiêm cấm hoàn toàn hành vi điều khiển phương...",
+          "start": 3.56,
+          "end": 14.53,
+          "master_start": 136.14,
+          "master_end": 147.11
+        },
+        {
+          "target": "con-xu-phat",
+          "text": "Về hình thức xử phạt: Đối với ma túy: Phạt tiền và tước giấy...",
+          "start": 14.81,
+          "end": 26.19,
+          "master_start": 147.39,
+          "master_end": 158.77
+        },
+        {
+          "target": "con-luat-ruou-bia",
+          "text": "Và theo Luật Phòng chống tác hại rượu bia: Người điều khiển ...",
+          "start": 26.47,
+          "end": 36.32,
+          "master_start": 159.05,
+          "master_end": 168.9
+        }
+      ]
     },
     {
       "id": "c_nhuong_duong",
       "title": "5. Nhường đường tại nơi giao nhau",
       "dom_id": "nhuong-duong",
-      "start": 169.64,
-      "end": 202.08,
-      "duration": 32.44,
-      "mp3": "audio/confusable/c_nhuong_duong.mp3"
+      "start": 169.6,
+      "end": 201.98,
+      "duration": 32.38,
+      "mp3": "audio/confusable/c_nhuong_duong.mp3",
+      "cues": [
+        {
+          "target": "nhuong-head",
+          "text": "Chủ đề năm. Quy tắc nhường đường tại nơi đường giao nhau.",
+          "start": 0.0,
+          "end": 3.46,
+          "master_start": 169.6,
+          "master_end": 173.06
+        },
+        {
+          "target": "nhuong-khong-uu-tien",
+          "text": "Quy tắc thứ nhất: Tại nơi giao nhau với đường ưu tiên hoặc đ...",
+          "start": 3.74,
+          "end": 14.63,
+          "master_start": 173.34,
+          "master_end": 184.23
+        },
+        {
+          "target": "nhuong-co-xuyen",
+          "text": "Quy tắc thứ hai: Tại nơi giao nhau có báo hiệu đi theo vòng ...",
+          "start": 14.91,
+          "end": 21.39,
+          "master_start": 184.51,
+          "master_end": 190.99
+        },
+        {
+          "target": "nhuong-khong-xuyen",
+          "text": "Quy tắc thứ ba: Tại nơi giao nhau không có báo hiệu vòng xuy...",
+          "start": 21.67,
+          "end": 28.01,
+          "master_start": 191.27,
+          "master_end": 197.61
+        },
+        {
+          "target": "nhuong-traps",
+          "text": "Mẹo ghi nhớ siêu nhanh: Có xuyến nhường trái, không xuyến nh...",
+          "start": 28.29,
+          "end": 32.38,
+          "master_start": 197.89,
+          "master_end": 201.98
+        }
+      ]
     },
     {
       "id": "c_cam_theo_hanh-vi",
       "title": "6. Nơi bị cấm: Quay đầu, Lùi xe, Vượt",
       "dom_id": "cam-theo-hanh-vi",
-      "start": 202.78,
-      "end": 249.76,
-      "duration": 46.98,
-      "mp3": "audio/confusable/c_cam_theo_hanh-vi.mp3"
+      "start": 202.68,
+      "end": 249.56,
+      "duration": 46.88,
+      "mp3": "audio/confusable/c_cam_theo_hanh-vi.mp3",
+      "cues": [
+        {
+          "target": "cam-head",
+          "text": "Chủ đề sáu. Các địa điểm bị cấm quay đầu, lùi xe và quy tắc ...",
+          "start": 0.0,
+          "end": 4.16,
+          "master_start": 202.68,
+          "master_end": 206.84
+        },
+        {
+          "target": "cam-quay-dau",
+          "text": "Cấm quay đầu xe tại các vị trí: Phần đường dành cho người đi...",
+          "start": 4.44,
+          "end": 19.8,
+          "master_start": 207.12,
+          "master_end": 222.48
+        },
+        {
+          "target": "cam-lui",
+          "text": "Cấm lùi xe tại các vị trí: Đường một chiều; khu vực cấm dừng...",
+          "start": 20.08,
+          "end": 30.47,
+          "master_start": 222.76,
+          "master_end": 233.15
+        },
+        {
+          "target": "cam-vuot",
+          "text": "Về quy tắc vượt xe: Nguyên tắc chung là phải vượt về bên trá...",
+          "start": 30.75,
+          "end": 46.88,
+          "master_start": 233.43,
+          "master_end": 249.56
+        }
+      ]
     },
     {
       "id": "c_diem_gplx",
       "title": "7. Điểm giấy phép lái xe: Phục hồi",
       "dom_id": "diem-gplx",
-      "start": 250.46,
-      "end": 289.15,
-      "duration": 38.69,
-      "mp3": "audio/confusable/c_diem_gplx.mp3"
+      "start": 250.26,
+      "end": 289.51,
+      "duration": 39.25,
+      "mp3": "audio/confusable/c_diem_gplx.mp3",
+      "cues": [
+        {
+          "target": "diem-head",
+          "text": "Chủ đề bảy. Quy định trừ và phục hồi điểm giấy phép lái xe.",
+          "start": 0.0,
+          "end": 3.5,
+          "master_start": 250.26,
+          "master_end": 253.76
+        },
+        {
+          "target": "diem-intro",
+          "text": "Mỗi giấy phép lái xe có mười hai điểm trong một năm. Cần phâ...",
+          "start": 3.78,
+          "end": 8.58,
+          "master_start": 254.04,
+          "master_end": 258.84
+        },
+        {
+          "target": "diem-chua-het",
+          "text": "Trường hợp chưa bị trừ hết mười hai điểm: Nếu trong mười hai...",
+          "start": 8.86,
+          "end": 18.93,
+          "master_start": 259.12,
+          "master_end": 269.19
+        },
+        {
+          "target": "diem-da-het",
+          "text": "Trường hợp đã bị trừ hết mười hai điểm: Sau thời hạn ít nhất...",
+          "start": 19.21,
+          "end": 31.14,
+          "master_start": 269.47,
+          "master_end": 281.4
+        },
+        {
+          "target": "diem-traps",
+          "text": "Mẹo nhớ nhanh: Chưa trừ hết thì chờ mười hai tháng để tự độn...",
+          "start": 31.42,
+          "end": 39.25,
+          "master_start": 281.68,
+          "master_end": 289.51
+        }
+      ]
     },
     {
       "id": "c_bien_chan_le",
       "title": "8. Biển cấm đỗ xe ngày chẵn, ngày lẻ",
       "dom_id": "bien-chan-le",
-      "start": 289.85,
-      "end": 326.07,
-      "duration": 36.22,
-      "mp3": "audio/confusable/c_bien_chan_le.mp3"
+      "start": 290.21,
+      "end": 326.39,
+      "duration": 36.18,
+      "mp3": "audio/confusable/c_bien_chan_le.mp3",
+      "cues": [
+        {
+          "target": "chan-le-head",
+          "text": "Chủ đề tám. Phân biệt các biển báo cấm đỗ xe ngày chẵn và ng...",
+          "start": 0.0,
+          "end": 3.85,
+          "master_start": 290.21,
+          "master_end": 294.06
+        },
+        {
+          "target": "chan-le-intro",
+          "text": "Cả ba biển này đều có hình tròn viền đỏ, nền xanh lam có một...",
+          "start": 4.13,
+          "end": 8.44,
+          "master_start": 294.34,
+          "master_end": 298.65
+        },
+        {
+          "target": "chan-le-bien-1",
+          "text": "Biển một: Không có vạch trắng ở giữa: Cấm đỗ xe vào tất cả c...",
+          "start": 8.72,
+          "end": 13.44,
+          "master_start": 298.93,
+          "master_end": 303.65
+        },
+        {
+          "target": "chan-le-bien-2",
+          "text": "Biển hai: Có một vạch trắng thẳng đứng ở giữa: Cấm đỗ xe vào...",
+          "start": 13.72,
+          "end": 18.0,
+          "master_start": 303.93,
+          "master_end": 308.21
+        },
+        {
+          "target": "chan-le-bien-3",
+          "text": "Biển ba: Có hai vạch trắng thẳng đứng ở giữa: Cấm đỗ xe vào ...",
+          "start": 18.28,
+          "end": 22.64,
+          "master_start": 308.49,
+          "master_end": 312.85
+        },
+        {
+          "target": "chan-le-traps",
+          "text": "Mẹo làm bài trong đề thi: Khi đề hỏi biển nào cấm đỗ xe ngày...",
+          "start": 22.92,
+          "end": 36.18,
+          "master_start": 313.13,
+          "master_end": 326.39
+        }
+      ]
     },
     {
       "id": "c_bien_soc_chuong_ngai",
       "title": "9. Biển sọc vằn tránh chướng ngại vật",
       "dom_id": "bien-soc-chuong-ngai",
-      "start": 326.77,
-      "end": 364.35,
-      "duration": 37.58,
-      "mp3": "audio/confusable/c_bien_soc_chuong_ngai.mp3"
+      "start": 327.09,
+      "end": 364.4,
+      "duration": 37.31,
+      "mp3": "audio/confusable/c_bien_soc_chuong_ngai.mp3",
+      "cues": [
+        {
+          "target": "soc-head",
+          "text": "Chủ đề chín. Nhận biết biển báo sọc vằn tránh chướng ngại vậ...",
+          "start": 0.0,
+          "end": 3.73,
+          "master_start": 327.09,
+          "master_end": 330.82
+        },
+        {
+          "target": "soc-intro",
+          "text": "Đây là nhóm biển hình chữ nhật dài, nền vàng hoặc trắng có c...",
+          "start": 4.01,
+          "end": 11.43,
+          "master_start": 331.1,
+          "master_end": 338.52
+        },
+        {
+          "target": "soc-bien-1",
+          "text": "Biển một có sọc nghiêng dấu sắc: Báo hiệu hướng đi vòng trán...",
+          "start": 11.71,
+          "end": 16.94,
+          "master_start": 338.8,
+          "master_end": 344.03
+        },
+        {
+          "target": "soc-bien-2",
+          "text": "Biển hai có sọc hình chữ V ngược: Báo hiệu hướng đi vòng trá...",
+          "start": 17.22,
+          "end": 23.7,
+          "master_start": 344.31,
+          "master_end": 350.79
+        },
+        {
+          "target": "soc-bien-3",
+          "text": "Biển ba có sọc nghiêng dấu huyền: Báo hiệu hướng đi vòng trá...",
+          "start": 23.98,
+          "end": 29.58,
+          "master_start": 351.07,
+          "master_end": 356.67
+        },
+        {
+          "target": "soc-traps",
+          "text": "Mẹo nhớ siêu nhanh: Nhìn độ dốc của vạch kẻ trượt về bên nào...",
+          "start": 29.86,
+          "end": 37.31,
+          "master_start": 356.95,
+          "master_end": 364.4
+        }
+      ]
     },
     {
       "id": "c_bien_duong_hep",
       "title": "10. Biển đường hẹp: Hai chiều, Nhường đường, Được ưu tiên",
       "dom_id": "bien-duong-hep",
-      "start": 365.05,
-      "end": 412.26,
-      "duration": 47.21,
-      "mp3": "audio/confusable/c_bien_duong_hep.mp3"
+      "start": 365.1,
+      "end": 412.18,
+      "duration": 47.08,
+      "mp3": "audio/confusable/c_bien_duong_hep.mp3",
+      "cues": [
+        {
+          "target": "hep-head",
+          "text": "Chủ đề mười. Phân biệt ba biển báo qua đoạn đường hẹp.",
+          "start": 0.0,
+          "end": 3.19,
+          "master_start": 365.1,
+          "master_end": 368.29
+        },
+        {
+          "target": "hep-intro",
+          "text": "Cả ba biển này đều có hai mũi tên ngược chiều. Hãy nhìn vào ...",
+          "start": 3.47,
+          "end": 10.2,
+          "master_start": 368.57,
+          "master_end": 375.3
+        },
+        {
+          "target": "hep-bien-1",
+          "text": "Biển một: Hình tam giác vàng viền đỏ, có hai mũi tên đen: Bi...",
+          "start": 10.48,
+          "end": 19.73,
+          "master_start": 375.58,
+          "master_end": 384.83
+        },
+        {
+          "target": "hep-bien-2",
+          "text": "Biển hai: Hình tròn viền đỏ nền trắng, mũi tên đỏ đi lên và ...",
+          "start": 20.01,
+          "end": 31.94,
+          "master_start": 385.11,
+          "master_end": 397.04
+        },
+        {
+          "target": "hep-bien-3",
+          "text": "Biển ba: Hình vuông nền xanh lam, mũi tên trắng đi lên và mũ...",
+          "start": 32.22,
+          "end": 39.66,
+          "master_start": 397.32,
+          "master_end": 404.76
+        },
+        {
+          "target": "hep-traps",
+          "text": "Mẹo nhớ vàng: Hình tròn viền đỏ là cấm, nghĩa là phải nhường...",
+          "start": 39.94,
+          "end": 47.08,
+          "master_start": 405.04,
+          "master_end": 412.18
+        }
+      ]
     },
     {
       "id": "c_ca_hai_y",
       "title": "11. Mẹo làm bài: Khi nào Cả hai ý trên là đáp án",
       "dom_id": "ca-hai-y",
-      "start": 412.96,
+      "start": 412.88,
       "end": 453.03,
-      "duration": 40.07,
-      "mp3": "audio/confusable/c_ca_hai_y.mp3"
+      "duration": 40.15,
+      "mp3": "audio/confusable/c_ca_hai_y.mp3",
+      "cues": [
+        {
+          "target": "cahai-head",
+          "text": "Chủ đề mười một. Phân biệt khi nào phương án Cả hai ý trên l...",
+          "start": 0.0,
+          "end": 4.29,
+          "master_start": 412.88,
+          "master_end": 417.17
+        },
+        {
+          "target": "cahai-dong-y",
+          "text": "Trong nhóm câu hỏi về hành vi bị nghiêm cấm, quy chuẩn an to...",
+          "start": 4.57,
+          "end": 12.83,
+          "master_start": 417.45,
+          "master_end": 425.71
+        },
+        {
+          "target": "cahai-mot-y",
+          "text": "Tuy nhiên, phải cảnh giác tuyệt đối với các câu bẫy chỉ có m...",
+          "start": 13.11,
+          "end": 27.7,
+          "master_start": 425.99,
+          "master_end": 440.58
+        },
+        {
+          "target": "cahai-traps",
+          "text": "Nguyên tắc cốt lõi: Hãy đọc lướt qua từng phương án. Nếu phá...",
+          "start": 27.98,
+          "end": 40.15,
+          "master_start": 440.86,
+          "master_end": 453.03
+        }
+      ]
     }
   ]
 }
