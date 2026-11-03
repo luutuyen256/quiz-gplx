@@ -374,7 +374,7 @@ function renderSetup() {
         </select></label>
       <label class="field">Số câu
         <select id="optCount">
-          ${[20, 35, 50, 100].map((n) => `<option value="${n}">${n} câu</option>`).join("")}
+          ${[20, 25, 30, 35, 40, 45, 50, 100].map((n) => `<option value="${n}"${n === 30 ? " selected" : ""}>${n} câu</option>`).join("")}
           <option value="0">Tất cả trong phạm vi</option>
         </select></label>
       <label class="check"><input type="checkbox" id="optShuffle" checked> Xáo trộn thứ tự câu hỏi</label>
