@@ -19,15 +19,18 @@
   }
   button, select, input { font: inherit; color: inherit; }
   .bar {
-    flex: none; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center;
+    flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center;
     padding: clamp(6px, 1.4dvh, 12px) 16px; border-bottom: 1px solid var(--line); background: var(--card);
   }
+  .bar-status { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: center; gap: 8px; }
+  .bar-tools { display: flex; flex: 0 1 auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
   .bar button, .bar label.tog {
     font-size: 0.95rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; cursor: pointer;
   }
   .bar label.tog { display: inline-flex; gap: 6px; align-items: center; }
-  .stat { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
-  .progress { width: clamp(90px, 18vw, 200px); height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar-home { flex: none; }
+  .stat { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  .progress { width: clamp(90px, 18vw, 200px); height: 7px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .progress > i { display: block; height: 100%; background: var(--accent); }
 
   main { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: clamp(8px, 2dvh, 24px) 16px; }
@@ -194,6 +197,17 @@
   .dlg-actions .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   @media (max-height: 640px) { .meta .plain { display: none; } .opt { padding-block: 6px; } .images img { max-height: 24dvh; } }
   @media (max-width: 640px) {
+    .topbar { gap: 5px; }
+    .topbar > .home-link { height: 32px; padding: 0 7px; margin-left: 6px; font-size: .72rem; }
+    .topbar > .theme-toggle { width: 32px; height: 32px; margin-right: 6px; font-size: .9rem; }
+    .bar { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "tools"; gap: 5px 7px; padding: 6px 0; border-bottom: 0; }
+    .bar-status { grid-area: status; justify-content: flex-start; gap: 5px; min-width: 0; }
+    .bar-status .stat { font-size: .72rem; }
+    .bar-status .progress { width: clamp(52px, 16vw, 78px); height: 6px; }
+    .bar-tools { grid-area: tools; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; gap: 5px; padding-bottom: 1px; }
+    .bar-tools::-webkit-scrollbar { display: none; }
+    .bar-tools button, .bar-tools label.tog { flex: 0 0 auto; justify-content: center; min-width: max-content; padding: 5px 7px; font-size: .7rem; white-space: nowrap; }
+    .bar-tools .stat { flex: 0 0 auto; text-align: center; font-size: .72rem; }
     .options { grid-template-columns: 1fr !important; }
     .images.multi img { max-width: 100%; }
     .card.side { display: block; }
@@ -388,16 +402,12 @@ function renderQuestion() {
   const q = cur(), st = stats(), locked = isLocked(q), chosen = S.answers[q.id];
   const done = st.total - st.blank;
   $("#bar").innerHTML = `
-    <button data-act="home" title="Quay về menu chọn bài">🏠 Menu</button>
-    <span class="stat">Câu ${S.idx + 1} / ${st.total}</span>
-    <span class="progress" title="Đã trả lời ${done}/${st.total}"><i style="width:${(done / st.total) * 100}%"></i></span>
-    <span class="stat">Đã làm ${done}/${st.total}</span>
-    <button data-act="search-open" title="Tìm câu hỏi (phím /)">🔍 Tìm câu</button>
-    <button data-act="palette">Danh sách câu</button>
+    <div class="bar-status"><span class="stat">Câu ${S.idx + 1} / ${st.total}</span><span class="progress" title="Đã trả lời ${done}/${st.total}"><i style="width:${(done / st.total) * 100}%"></i></span><span class="stat">Đã làm ${done}/${st.total}</span></div>
+    <div class="bar-tools"><button data-act="search-open" title="Tìm câu hỏi (phím /)">🔍 Tìm câu</button><button data-act="palette">Danh sách câu</button>
     ${S.submitted ? "" : `
       <label class="tog"><input type="checkbox" id="auto" ${S.auto !== false ? "checked" : ""}> Tự chuyển câu</label>
       <label class="tog"><input type="checkbox" id="sound" ${S.sound !== false ? "checked" : ""}> Âm thanh</label>`}
-    ${S.submitted ? '<span class="stat">Chế độ xem lại</span>' : ""}`;
+    ${S.submitted ? '<span class="stat">Chế độ xem lại</span>' : ""}</div>`;
 
   const side = q.images.length === 1 && q.images[0].height > q.images[0].width * 1.15;
   const { cols, short } = side ? { cols: 1, short: false } : columnsFor(q.options);
