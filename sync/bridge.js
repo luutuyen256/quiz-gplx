@@ -170,16 +170,17 @@
   var ready = new Promise(function (resolve) { readyResolve = resolve; });
   var script = document.currentScript;
   var engineUrl = script && script.src ? new URL("./engine.mjs", script.src).href : "./sync/engine.mjs";
-  Promise.resolve().then(function () { return import(engineUrl); }).then(function (module) {
-    app = module.app || (module.default && module.default.app) || module.default || null;
-    if (!app) throw new Error("sync/engine.mjs không xuất app");
-    return app.ready ? Promise.resolve(app.ready) : app;
-  }).then(function () {
+  Promise.resolve().then(function () { return import(engineUrl); }).then(async function (module) {
+    const engine = module.app || (module.default && module.default.app) || module.default;
+    if (!engine) throw new Error("sync/engine.mjs không xuất app");
+    await engine.ready;
+    app = engine;
     observeApp();
     flush();
     readyResolve(app);
     notify();
   }).catch(function (error) {
+    saveError = 'Không mở được kho tiến độ. Hãy tải lại trang.';
     console.warn("GPLX sync engine unavailable; vẫn dùng lưu cục bộ", error);
     readyResolve(null);
     notify();
@@ -197,7 +198,7 @@
   function showStatus() {
     var state = app?.state?.();
     var status = saveError || state?.status || 'Chỉ trên máy';
-    link.textContent = saveError ? '⚠ Chưa lưu' : status.length > 24 ? '⚠ Xem tiến độ' : status;
+    link.textContent = saveError ? '⚠ Chưa lưu' : !state?.user ? 'Chỉ lưu trên máy · Kết nối' : status.length > 24 ? '⚠ Xem tiến độ' : status;
     link.title = 'Tiến độ của tôi · ' + status;
     link.setAttribute('aria-label',link.title);
     var host = bar?.querySelector('.bar-tools') || bar || document.querySelector('.bar, #builderView, .topbar');
@@ -209,6 +210,29 @@
 
   global.GPLX = {
     ready: ready,
+    startLowest: async function (button, pool, count, start) {
+      if (button.disabled) return;
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Đang lấy điểm…';
+      try {
+        const engine = await ready;
+        if (!engine || saveError || reloading) throw Error(saveError || 'Hãy tải lại trang để mở tiến độ.');
+        const order = await engine.newOrder(pool, count);
+        if (!order.length) throw Error('Không có câu phù hợp. Hãy đổi bộ lọc.');
+        if (button.isConnected && !reloading) start(order);
+      } catch (error) {
+        global.alert(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    },
+    showPoints: async function (host, attempt, byId) {
+      const engine = await ready;
+      if (!engine || !host?.isConnected || reloading) return;
+      host.textContent = '+' + engine.attemptPoints(attempt, byId).toLocaleString('vi-VN') + ' điểm luyện tập';
+    },
     takeOpen: function (mode, key) {
       try {
         var item = parse(global.sessionStorage.getItem('gplx-v2-open'), null);

@@ -6,6 +6,7 @@ import {openPersonal,forgetPersonal} from './personal.mjs';
 import {capture,preview,apply} from './legacy.mjs';
 import {merge,resolve,validateDoc,emptyDoc} from './merge.mjs';
 import {bank,visual} from './bank.mjs';
+import {lowestFirst,answerPoints} from './points.mjs';
 
 const auth=new AuthClient({url:url+'/auth/v1',headers:{apikey:publishable},storageKey:'gplx-auth-v2',detectSessionInUrl:false});
 const legacyCloud=repository(()=>auth.getSession());
@@ -57,7 +58,9 @@ async function change(edit,immediate=false){
     });
     if(!current(id))return;
     status=user?'Đang chờ đồng bộ':'Chỉ trên máy';
-    refresh(id,next);schedule(immediate?0:1200);
+    refresh(id,next);
+    if(immediate && user)void sync().catch(()=>{});
+    else schedule();
   }catch(e){status='Không thể lưu: '+e.message;notify();throw e;}
 }
 // Never hold IndexedDB open over a network call. If a tab writes meanwhile,
@@ -152,6 +155,18 @@ function openAttempt(a){
 const ready=init();
 export const app={
   ready, sync,
+  async newOrder(pool,count){
+    const account=scope;
+    if(user && navigator.onLine)await sync().catch(()=>{});
+    assertActive(account);
+    const latest=await access(account);
+    assertActive(account);
+    refresh(account,latest);
+    return lowestFirst(pool,latest.doc.attempts,count);
+  },
+  attemptPoints(attempt,byId){
+    return attempt.order.reduce((sum,id)=>sum+answerPoints(attempt,byId.get(id),row.doc.attempts),0);
+  },
   state:()=>({user,sourceId,device,status,pending:!!row?.pending,doc:row?.doc??emptyDoc(),guestDoc,conflicts,configured:true}),
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn);},
   login(email,password){return sign(auth.signInWithPassword({email,password}));},
@@ -197,7 +212,7 @@ export const app={
       }
     }
     doc.attempts[id]=next;
-  },a.submitted);},
+  },a.submitted || !same(a.answers,previous?.answers ?? {}));},
   async exportBackup(){return capture(localStorage,sourceId,device);},
   async previewLegacy(backup){return preview(backup,row.doc,bank);},
   async importLegacy(backup,decisions){

@@ -1,4 +1,5 @@
 import { app } from './engine.mjs';
+import { questionPoints, lowestFirst } from './points.mjs';
 import { preview as previewLegacyData } from './legacy.mjs';
 import {
   buildStats,
@@ -73,6 +74,11 @@ function renderStatus() {
 }
 
 function renderMetrics() {
+  const points = questionPoints(QUESTIONS, activeDoc().attempts ?? {});
+  const total = [...points.values()].reduce((sum, value) => sum + value, 0);
+  $('pointsTotal').textContent = `${total.toLocaleString('vi-VN')} điểm luyện tập`;
+  $('pointsList').textContent = [...points].sort((left, right) => left[1] - right[1])
+    .map(([id, value]) => `Câu ${id}: ${value} đ`).join('  ·  ');
   const filter = $('retryFilter').value !== 'original';
   const stats = buildStats(activeDoc(), QUESTIONS, { includeRetries: filter });
   const items = [
@@ -246,7 +252,8 @@ function bindEvents() {
       const mode = target.dataset.study;
       const ids = mode ? getStudyIds(activeDoc(), QUESTIONS, mode, { includeRetries: $('retryFilter').value !== 'original' }) : (activeDoc()?.sets?.[target.dataset.studySet]?.order || []);
       if (!ids.length) return showToast('Danh sách câu đang trống.', 'error');
-      return callAction(() => app.study(ids));
+      const pool = new Set(ids);
+      return callAction(() => app.study(mode ? lowestFirst(QUESTIONS.filter(question => pool.has(question.id)), activeDoc().attempts) : ids));
     }
     if (target.dataset.resolve) {
       return callAction(() => app.resolve(target.dataset.conflict, target.dataset.resolve), 'Đã lưu lựa chọn đối chiếu.');

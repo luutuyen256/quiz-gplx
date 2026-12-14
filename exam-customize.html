@@ -303,6 +303,9 @@ function renderResult() {
   const wrong = selected.length - correct;
   $("#builderView").style.display = "none"; $("#examView").style.display = "none"; $("#resultView").style.display = "block";
   $("#resultHero").innerHTML = `<h2>Đã hoàn thành bài thi</h2><div class="result-score">${correct}/${selected.length} câu đúng</div><p style="margin:0;color:var(--text-muted)">Bạn đã làm xong đề tùy chỉnh gồm ${selected.length} câu.</p><div class="review-toolbar"><button class="review-filter active" type="button" data-review-mode="wrong">Câu cần xem lại (${wrong})</button><button class="review-filter" type="button" data-review-mode="all">Tất cả câu (${selected.length})</button></div><div class="result-actions" style="margin-top:16px"><button class="ghost-btn" type="button" id="reviewExamBtn">Làm lại bài</button><button class="primary-btn" type="button" id="editExamBtn">Sửa danh sách câu</button></div>`;
+  const practicePoints = document.createElement('p');
+  $("#resultHero .result-score").after(practicePoints);
+  GPLX.showPoints(practicePoints, customAttempt, BY_ID);
   reviewMode = "wrong";
   document.querySelectorAll("[data-review-mode]").forEach((button) => button.addEventListener("click", () => { reviewMode = button.dataset.reviewMode; renderReviewList(); }));
   renderReviewList();

@@ -392,7 +392,7 @@ function renderSetup() {
           ${[20, 25, 30, 35, 40, 45, 50, 100].map((n) => `<option value="${n}"${n === 30 ? " selected" : ""}>${n} câu</option>`).join("")}
           <option value="0">Tất cả trong phạm vi</option>
         </select></label>
-      <label class="check"><input type="checkbox" id="optShuffle" checked> Xáo trộn thứ tự câu hỏi</label>
+      <p>Ưu tiên câu ít điểm nhất. Các câu bằng điểm được chọn ngẫu nhiên.</p>
       <label class="check"><input type="checkbox" id="optNoMoto" ${skipMoto() ? "checked" : ""}> Bỏ câu chỉ dành cho xe mô tô (${QUESTIONS.filter((q) => MOTO_ONLY.has(q.id)).length} câu)</label>
       <button class="btn ${S && !S.submitted ? "" : "primary"}" data-act="start">Bắt đầu bài mới</button>
     </div>`;
@@ -469,6 +469,7 @@ function renderResult() {
   $("#app").innerHTML = `
     <div class="panel">
       <h1>Đã nộp bài</h1>
+      <p id="practicePoints" role="status"></p>
       <div class="bigpct"><strong>${st.correct}/${st.total}</strong> câu đúng · ${pct}%</div>
       <div class="stack"><i style="width:${(st.correct / st.total) * 100}%"></i><i style="width:${(st.wrong / st.total) * 100}%"></i></div>
       <div class="scores">
@@ -487,6 +488,7 @@ function renderResult() {
       ${bad.length ? '<button class="btn" data-act="retry">Làm lại các câu chưa đúng</button>' : ""}
       <button class="btn" data-act="new">Bài mới</button>
     </div>`;
+  GPLX.showPoints($("#practicePoints"), S, BY_ID);
 }
 
 // ---------- hành động ----------
@@ -504,7 +506,6 @@ function startQuiz(ids, retry = false) {
   };
   save(); renderQuestion();
 }
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function pick(id) {
   const q = cur();
@@ -648,9 +649,7 @@ document.addEventListener("click", (e) => {
         pool = QUESTIONS.filter((q) => scope === "all" || (scope === "critical" ? q.critical : q.chapter === scope));
         if ($("#optNoMoto") && $("#optNoMoto").checked) pool = pool.filter((q) => !MOTO_ONLY.has(q.id));
       }
-      if ($("#optShuffle").checked) shuffle(pool);
-      if (count) pool = pool.slice(0, count);
-      startQuiz(pool.map((q) => q.id));
+      GPLX.startLowest(t, pool, count, startQuiz);
     };
     if (S && !S.submitted && Object.keys(S.answers).length > 0) {
       openDialog(`<form method="dialog"><h2>Bắt đầu bài mới?</h2>

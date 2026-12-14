@@ -1,6 +1,7 @@
 import {PGlite} from '@electric-sql/pglite';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {questionPoints} from '../sync/points.mjs';
 const db = new PGlite();
 await db.exec('create role anon; create role authenticated;');
 const sql=readFileSync(new URL('../supabase/migrations/202612140002_personal.sql',import.meta.url),'utf8');
@@ -38,4 +39,9 @@ assert.deepEqual(await call(key),{revision:1,doc:valid});
 await db.exec('reset role');const rotated=await install();assert.notEqual(key,rotated);
 await db.exec('set role anon');await assert.rejects(call(key),/permission denied/);
 assert.deepEqual(await call(rotated),{revision:1,doc:valid});
+const retry={...validAttempt,id:'b',retry:true,parentId:'a',answers:{1:1}};
+const retried={...valid,attempts:{a:{...validAttempt,submitted:true},b:retry}};
+assert.equal(await call(rotated,1,retried),2);
+const restored=await call(rotated);
+assert.equal(questionPoints([{id:1,pdf_correct_option:1}],restored.doc.attempts).get(1),201);
 await db.close();console.log('PASS: single private profile, no direct access, invalid key denied, atomic revisions, rotation retains data');
