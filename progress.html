@@ -14,7 +14,7 @@
 <body>
 <header class="topbar">
   <a class="home-link" href="./">← Trang chủ</a>
-  <h1>Tiến độ của tôi<small>Học tiếp trên thiết bị này hoặc sau khi đăng nhập</small></h1>
+  <h1>Tiến độ của tôi<small>Một hồ sơ dùng chung trên các máy của bạn</small></h1>
   <span id="syncStatus" class="badge">Đang tải…</span>
   <button class="theme-toggle" data-theme-toggle type="button" aria-label="Đổi giao diện"></button>
 </header>
@@ -53,20 +53,11 @@
 
     <aside class="stack">
       <section class="panel" aria-labelledby="accountTitle">
-        <div class="panel-head"><div><h2 id="accountTitle">Tài khoản & thiết bị</h2><p id="accountSubtitle">Không cần đăng nhập để học và xuất dữ liệu khách.</p></div></div>
+        <div class="panel-head"><div><h2 id="accountTitle">Hồ sơ mặc định</h2><p id="accountSubtitle">Không cần đăng nhập.</p></div></div>
         <div class="panel-body">
           <div id="accountInfo" class="status-line"></div>
           <div class="field" style="margin-top:14px"><label for="deviceName">Tên thiết bị</label><div class="form-row"><input id="deviceName" maxlength="80" placeholder="Ví dụ: Laptop cá nhân"><button id="saveDeviceBtn" type="button">Lưu</button></div></div>
-          <div id="authLoggedOut">
-            <hr>
-            <div class="field"><label for="emailInput">Email đã được cấp quyền</label><input id="emailInput" type="email" autocomplete="email" placeholder="ban@example.com"></div>
-            <div class="field"><label for="passwordInput">Mật khẩu</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Mật khẩu tài khoản"></div>
-            <div class="form-actions"><button id="passwordLoginBtn" class="primary" type="button">Đăng nhập bằng mật khẩu</button></div>
-            <p class="helper">Không có nút đăng ký ở đây. Nếu dùng email OTP, hãy gửi mã rồi nhập mã nhận được.</p>
-            <div class="form-row" style="margin-top:10px"><button id="sendOtpBtn" type="button">Gửi mã OTP</button><input id="otpInput" inputmode="numeric" autocomplete="one-time-code" placeholder="Mã OTP"></div>
-            <div class="form-actions" style="margin-top:8px"><button id="verifyOtpBtn" type="button">Xác nhận OTP</button></div>
-          </div>
-          <div id="authLoggedIn" hidden><div class="form-actions"><button id="importGuestBtn" type="button">Nhập dữ liệu khách</button><button id="logoutBtn" class="danger" type="button">Đăng xuất</button></div></div>
+          <div id="authLoggedIn" hidden><div class="form-actions"><button id="importGuestBtn" type="button">Nhập dữ liệu khách</button><button id="logoutBtn" class="danger" type="button">Ngắt kết nối máy này</button></div></div>
         </div>
       </section>
 

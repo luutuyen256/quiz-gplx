@@ -17,12 +17,21 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base='http://127.0.0.1:%d/'%server.server_port
 rows={}; hits=[];errors=[]
+personal_key='ab'*32
 def respond(route):
     r=route.request
     if not r.url.startswith(base):return route.fulfill(status=200,content_type='text/css',body='')
     if not any('/'+part+'/v1/' in r.url for part in ('auth','rest')):return route.continue_()
     def send(d,status=200):return route.fulfill(status=status,json=d,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
     if r.method=='OPTIONS':return send({})
+    if '/rpc/gplx_personal_v1' in r.url:
+        body=r.post_data_json
+        assert r.method=='POST' and personal_key not in r.url
+        if body.get('access_key')!=personal_key:return send({},403)
+        row=rows.setdefault('personal',{'revision':0,'doc':None})
+        if body.get('expected_revision') is None:return send(row)
+        if row['revision']!=body['expected_revision']:return send(0)
+        row.update(revision=row['revision']+1,doc=body['payload']);return send(row['revision'])
     if '/auth/v1/token?' in r.url:
         uid={'a@example.test':'a','b@example.test':'b'}[r.post_data_json['email']]
         return send(dict(access_token='token-'+uid,refresh_token='refresh-test',token_type='bearer',expires_in=3600,expires_at=int(time.time())+3600,user=dict(id=uid,email=uid+'@example.test')))
@@ -44,6 +53,33 @@ with sync_playwright() as pw:
         page.on('requestfailed',lambda r:print('failed request',r.url.split('?')[0],r.failure) if 'supabase.co/' in r.url else None)
         page.goto(base+'progress.html');page.evaluate('''async()=>{window.api=(await import('./sync/engine.mjs')).app;await api.ready}''');return page
     a=new();b=new()
+    first,second=new(),new()
+    second.goto('about:blank')
+    for device in (first,second):
+        device.goto(base+'progress.html#personal='+personal_key)
+        device.locator('#syncStatus').filter(has_text='Đã đồng bộ').wait_for()
+        assert not device.evaluate('location.hash') and not device.locator('input[type=password]').count()
+        device.reload();device.evaluate("async()=>{window.api=(await import('./sync/engine.mjs')).app;await api.ready;await api.sync()}")
+        assert device.evaluate('api.state().user.id')=='personal'
+        assert personal_key not in device.evaluate('JSON.stringify(api.state())')
+    first.evaluate('api.mark("learned",25,true)');first.evaluate('api.sync()');second.evaluate('api.sync()')
+    assert second.evaluate('api.state().doc.marks.learned[25]')
+    assert a.evaluate('api.state().user') is None
+    second.locator('#logoutBtn').click();second.wait_for_function('!api.state().user');second.reload()
+    second.wait_for_function("document.querySelector('#syncStatus').textContent==='Chỉ trên máy'")
+    first.close();second.close()
+    # A valid link must still permit local recovery with a corrupt older snapshot.
+    good=rows['personal']
+    broken=dict(good['doc'],attempts={'invalid':{}})
+    rows['personal']={'revision':good['revision'],'doc':broken}
+    recovery=new();recovery.goto(base+'progress.html#personal='+personal_key)
+    recovery.locator('#syncStatus').filter(has_text='Bản trên máy chủ không hợp lệ').wait_for()
+    assert recovery.locator('#accountExportBtn').is_visible()
+    assert not recovery.evaluate('location.hash') and rows['personal']['doc']==broken
+    rows['personal']=good;recovery.reload()
+    recovery.locator('#syncStatus').filter(has_text='Đã đồng bộ').wait_for()
+    assert recovery.evaluate("async()=> (await import('./sync/engine.mjs')).app.state().doc.marks.learned[25]")
+    recovery.close();rows.pop('personal')
     a.evaluate('''()=>{localStorage.setItem('gplx-selected-ids','[14,92]');localStorage.setItem('dummy-secret','forbidden')}''')
     backup=a.evaluate('api.exportBackup()');assert 'forbidden' not in json.dumps(backup)
     for p in (a,b):p.evaluate("api.login('a@example.test','test-only')");p.evaluate('api.sync()')

@@ -2,12 +2,14 @@ import AuthClient from './vendor/auth.mjs';
 import {url,publishable} from './config.mjs';
 import {access} from './store.mjs';
 import {repository,same} from './cloud.mjs';
+import {openPersonal,forgetPersonal} from './personal.mjs';
 import {capture,preview,apply} from './legacy.mjs';
 import {merge,resolve,validateDoc,emptyDoc} from './merge.mjs';
 import {bank,visual} from './bank.mjs';
 
 const auth=new AuthClient({url:url+'/auth/v1',headers:{apikey:publishable},storageKey:'gplx-auth-v2',detectSessionInUrl:false});
-const cloud=repository(()=>auth.getSession());
+const legacyCloud=repository(()=>auth.getSession());
+let cloud=legacyCloud;
 const scopeKey='gplx-v2-scope', sources='gplx-v2-source';
 const sourceId=localStorage.getItem(sources)||crypto.randomUUID();
 localStorage.setItem(sources,sourceId);
@@ -67,7 +69,9 @@ async function reconcile(id){
     const [local,server]=await Promise.all([access(id),cloud.read(id)]);
     assertActive(id);
     if(server.revision<local.revision)throw Error('Bản máy chủ cũ hơn. Cần đối chiếu dữ liệu.');
-    const remote=check(server.doc??emptyDoc());
+    let remote;
+    try { remote=check(server.doc??emptyDoc()); }
+    catch { throw Error('Bản trên máy chủ không hợp lệ. Hãy xuất bản sao trên máy trước khi khôi phục.'); }
     const ver=`${id}:${server.revision}:${local.serial}`;
     if(ver!==conflictVersion)choices={};
     const result=resolve(local.base,local.doc,remote,choices,bank);
@@ -122,9 +126,19 @@ async function sign(promise){
   await activate(data.session);await sync().catch(()=>{});
 }
 async function init(){
-  const {data,error}=await auth.getSession();
-  if(error)throw Error('Không đọc được phiên đăng nhập.');
-  await activate(data.session);
+  // Opening the private link from the dashboard may only change the fragment.
+  window.addEventListener('hashchange',()=>{
+    if(location.hash.startsWith('#personal='))location.reload();
+  });
+  const personal=await openPersonal();
+  if(personal){
+    cloud=personal;
+    await activate({user:{id:'personal'}});
+  }else{
+    const {data,error}=await auth.getSession();
+    if(error)throw Error('Không đọc được phiên đăng nhập.');
+    await activate(data.session);
+  }
   window.addEventListener('storage',e=>{if(e.key===scopeKey && e.newValue!==scope)location.reload();});
   window.addEventListener('online',()=>schedule(100));
   window.addEventListener('pageshow',()=>{if(!current(scope))location.reload();});
@@ -144,8 +158,13 @@ export const app={
   async sendOtp(email){const {error}=await auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error)throw Error('Không gửi được mã. Kiểm tra tài khoản và cấu hình email.');},
   verifyOtp(email,token){return sign(auth.verifyOtp({email,token,type:'email'}));},
   async logout(){
-    const {error}=await auth.signOut({scope:'local'});
-    if(error)throw Error('Chưa đăng xuất được. Kiểm tra mạng.');
+    if(scope==='personal'){
+      if(row?.pending)throw Error('Hãy đồng bộ xong trước khi ngắt kết nối.');
+      forgetPersonal();cloud=legacyCloud;
+    }else{
+      const {error}=await auth.signOut({scope:'local'});
+      if(error)throw Error('Chưa đăng xuất được. Kiểm tra mạng.');
+    }
     sessionStorage.removeItem('gplx-v2-open');await activate(null);
   },
   async setDevice(label){if(!label||label.length>80)throw Error('Tên thiết bị cần từ 1 đến 80 ký tự.');localStorage.setItem('gplx-device',label);device=label;notify();},

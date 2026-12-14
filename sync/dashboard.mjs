@@ -60,16 +60,13 @@ function renderStatus() {
   const cls = !loggedIn ? '' : status === 'Đã đồng bộ' ? 'ok' : 'warn';
   $('syncStatus').className = `badge ${cls}`.trim();
   $('syncStatus').textContent = status;
+  const profile = CURRENT.user?.id === 'personal' ? 'Hồ sơ mặc định' : CURRENT.user?.email || 'Hồ sơ cũ';
   $('overviewSubtitle').textContent = loggedIn
-    ? `Tài khoản ${CURRENT.user.email || CURRENT.user.id || ''} · hãy kiểm tra trạng thái đồng bộ.`
-    : 'Dữ liệu khách chỉ nằm trên máy này; bạn có thể xuất bản sao bất cứ lúc nào.';
-  $('accountSubtitle').textContent = loggedIn ? 'Dữ liệu mới được lưu cục bộ trước rồi đồng bộ nền.' : 'Không cần đăng nhập để học và xuất dữ liệu khách.';
-  $('accountInfo').innerHTML = loggedIn
-    ? `<span><strong>${esc(CURRENT.user.email || CURRENT.user.id || 'Tài khoản')}</strong></span><span class="badge ok">Đã đăng nhập</span>${CURRENT.sourceId ? `<span class="badge">Nguồn ${esc(CURRENT.sourceId)}</span>` : ''}`
-    : '<span><strong>Khách</strong></span><span class="badge">Chưa liên kết tài khoản</span>';
+    ? `${profile} · ${CURRENT.device}`
+    : 'Đang lưu trên máy. Mở liên kết riêng một lần để dùng chung tiến độ trên các thiết bị.';
+  $('accountSubtitle').textContent = loggedIn ? 'Tự đồng bộ khi có mạng.' : 'Bạn vẫn có thể làm bài và sao lưu trên máy này.';
+  $('accountInfo').textContent = loggedIn ? profile : 'Chưa kết nối';
   $('syncBtn').disabled = !loggedIn;
-  if (loggedIn) { $('passwordInput').value = ''; $('otpInput').value = ''; }
-  $('authLoggedOut').hidden = loggedIn;
   $('authLoggedIn').hidden = !loggedIn;
   $('accountExportBtn').hidden = !loggedIn;
   if (document.activeElement !== $('deviceName')) $('deviceName').value = CURRENT.device || '';
@@ -236,11 +233,9 @@ function bindEvents() {
     catch { return showToast('Không đọc được tệp đã chọn.', 'error'); }
     showToast(`Đã đọc ${file.name}. Bấm “Xem trước nhập” để kiểm tra.`);
   });
-  $('passwordLoginBtn').addEventListener('click', () => callAction(() => app.login($('emailInput').value.trim(), $('passwordInput').value), 'Đăng nhập thành công.'));
-  $('sendOtpBtn').addEventListener('click', () => callAction(() => app.sendOtp($('emailInput').value.trim()), 'Đã gửi mã OTP nếu email hợp lệ.'));
-  $('verifyOtpBtn').addEventListener('click', () => callAction(() => app.verifyOtp($('emailInput').value.trim(), $('otpInput').value.trim()), 'Xác nhận OTP thành công.'));
+
   $('importGuestBtn').addEventListener('click', () => callAction(() => app.importGuest(), 'Đã yêu cầu nhập dữ liệu khách vào tài khoản.'));
-  $('logoutBtn').addEventListener('click', () => callAction(() => app.logout(), 'Đã đăng xuất; dữ liệu khách vẫn còn trên máy.'));
+  $('logoutBtn').addEventListener('click', () => callAction(() => app.logout(), 'Đã ngắt kết nối máy này.'));
   $('saveDeviceBtn').addEventListener('click', () => callAction(() => app.setDevice($('deviceName').value.trim()), 'Đã lưu tên thiết bị.'));
   document.addEventListener('click', async (event) => {
     const target = event.target.closest('button');
