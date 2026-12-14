@@ -133,10 +133,17 @@ with sync_playwright() as pw:
         page.clock.pause_at(page.evaluate('Date.now()+1000'))
         page.evaluate('startQuiz(QUESTIONS.slice(0,4).map(q=>q.id))')
         def choose(correct):
-            page.evaluate('''correct=>{
+            assert page.evaluate('''correct=>{
                 const q=cur(), id=q.options.find(o=>(o.id===q.pdf_correct_option)===correct).id;
+                const nodes=[...document.querySelectorAll('#card, #card img, #card .opt')];
+                const positions=()=>JSON.stringify(nodes.map(node=>node.getBoundingClientRect()));
+                const before=positions(), scroll=document.querySelector('#app').scrollTop;
                 document.querySelector(`[data-act="pick"][data-id="${id}"]`).click();
-            }''',correct)
+                return nodes.every(node=>node.isConnected) && positions()===before
+                    && document.querySelector('#app').scrollTop===scroll
+                    && document.querySelector('.note span').textContent.length>0
+                    && document.querySelectorAll('.opt.locked').length===q.options.length;
+            }''',correct), (path, 'answer changed layout or scroll')
         def delay(correct,ms):
             idx=page.evaluate('S.idx');choose(correct);page.clock.fast_forward(ms-1)
             assert page.evaluate('S.idx')==idx and page.locator('.note').is_visible(),(path,ms)
