@@ -3,3 +3,10 @@ Thumbs.db
 
 .tmp/
 .chunks_cache/
+.hermes/
+supabase.txt
+.env
+.env.*
+node_modules/
+*.backup.json
+__pycache__/

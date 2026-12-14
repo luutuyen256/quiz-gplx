@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiến độ của tôi · GPLX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="sync/dashboard.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="home-link" href="./">← Trang chủ</a>
+  <h1>Tiến độ của tôi<small>Học tiếp trên thiết bị này hoặc sau khi đăng nhập</small></h1>
+  <span id="syncStatus" class="badge">Đang tải…</span>
+  <button class="theme-toggle" data-theme-toggle type="button" aria-label="Đổi giao diện"></button>
+</header>
+<main>
+  <div id="globalNotice" class="notice" hidden></div>
+  <div class="dashboard-grid">
+    <div class="stack">
+      <section class="panel" aria-labelledby="overviewTitle">
+        <div class="panel-head"><div><h2 id="overviewTitle">Tổng quan</h2><p id="overviewSubtitle">Đang đọc dữ liệu học trên máy…</p></div></div>
+        <div class="toolbar">
+          <button id="syncBtn" class="primary" type="button">Đồng bộ ngay</button>
+          <button id="guestExportBtn" type="button">Xuất bản sao khách</button>
+          <button id="accountExportBtn" type="button" hidden>Xuất dữ liệu tài khoản</button>
+          <span class="spacer"></span>
+          <label for="retryFilter" class="helper">Phạm vi thống kê</label>
+          <select id="retryFilter" aria-label="Lọc lượt làm lại"><option value="all">Có lượt làm lại</option><option value="original">Bỏ lượt làm lại</option></select>
+        </div>
+        <div class="panel-body"><div id="metrics" class="metrics"></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="resumeTitle">
+        <div class="panel-head"><div><h2 id="resumeTitle">Học tiếp</h2><p>Bài dở vẫn giữ nguyên vị trí và đáp án đã chọn.</p></div></div>
+        <div class="panel-body"><div id="resumeList" class="list"></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="historyTitle">
+        <div class="panel-head"><div><h2 id="historyTitle">Lịch sử lượt làm</h2><p>Lượt đã nộp mở ở chế độ đối chiếu; không bị biến thành bài dở.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Chế độ</th><th>Thiết bị</th><th>Kết quả</th><th></th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      </section>
+
+      <section class="panel" aria-labelledby="breakdownTitle">
+        <div class="panel-head"><div><h2 id="breakdownTitle">Phân tích</h2><p>Chỉ tính dữ liệu có ngày ở phần theo ngày; không gán ngày giả cho bài cũ.</p></div></div>
+        <div class="panel-body"><div id="breakdowns" class="breakdowns"></div></div>
+      </section>
+    </div>
+
+    <aside class="stack">
+      <section class="panel" aria-labelledby="accountTitle">
+        <div class="panel-head"><div><h2 id="accountTitle">Tài khoản & thiết bị</h2><p id="accountSubtitle">Không cần đăng nhập để học và xuất dữ liệu khách.</p></div></div>
+        <div class="panel-body">
+          <div id="accountInfo" class="status-line"></div>
+          <div class="field" style="margin-top:14px"><label for="deviceName">Tên thiết bị</label><div class="form-row"><input id="deviceName" maxlength="80" placeholder="Ví dụ: Laptop cá nhân"><button id="saveDeviceBtn" type="button">Lưu</button></div></div>
+          <div id="authLoggedOut">
+            <hr>
+            <div class="field"><label for="emailInput">Email đã được cấp quyền</label><input id="emailInput" type="email" autocomplete="email" placeholder="ban@example.com"></div>
+            <div class="field"><label for="passwordInput">Mật khẩu</label><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Mật khẩu tài khoản"></div>
+            <div class="form-actions"><button id="passwordLoginBtn" class="primary" type="button">Đăng nhập bằng mật khẩu</button></div>
+            <p class="helper">Không có nút đăng ký ở đây. Nếu dùng email OTP, hãy gửi mã rồi nhập mã nhận được.</p>
+            <div class="form-row" style="margin-top:10px"><button id="sendOtpBtn" type="button">Gửi mã OTP</button><input id="otpInput" inputmode="numeric" autocomplete="one-time-code" placeholder="Mã OTP"></div>
+            <div class="form-actions" style="margin-top:8px"><button id="verifyOtpBtn" type="button">Xác nhận OTP</button></div>
+          </div>
+          <div id="authLoggedIn" hidden><div class="form-actions"><button id="importGuestBtn" type="button">Nhập dữ liệu khách</button><button id="logoutBtn" class="danger" type="button">Đăng xuất</button></div></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="studyTitle">
+        <div class="panel-head"><div><h2 id="studyTitle">Ôn có mục tiêu</h2><p>Không tạo lượt làm nếu danh sách câu không có dữ liệu.</p></div></div>
+        <div class="panel-body"><div class="form-actions"><button data-study="wrong" type="button">Câu sai gần nhất</button><button data-study="wrong-ever" type="button">Từng sai</button><button data-study="unseen" type="button">Chưa làm</button><button data-study="critical" type="button">Điểm liệt</button></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="setsTitle">
+        <div class="panel-head"><div><h2 id="setsTitle">Đề tùy chỉnh</h2><p>Giữ nguyên thứ tự từng đề, không trộn các nguồn.</p></div></div>
+        <div class="panel-body"><div id="setsList" class="list"></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="backupTitle">
+        <div class="panel-head"><div><h2 id="backupTitle">Sao lưu & nhập dữ liệu cũ</h2><p>Chọn file JSON hoặc dán bản sao; trước khi nhập sẽ hiện phần cần xem lại.</p></div></div>
+        <div class="panel-body">
+          <div class="form-actions"><button id="previewDeviceBtn" type="button" class="primary">Xem trước dữ liệu máy này</button><button id="legacyExportBtn" type="button">Xuất bản sao cũ</button><label class="button" for="legacyFile">Chọn file JSON</label><input id="legacyFile" type="file" accept="application/json,.json" hidden></div>
+          <div class="field" style="margin-top:12px"><label for="legacyText">Hoặc dán JSON bản sao</label><textarea id="legacyText" rows="5" placeholder="{ &quot;version&quot;: 1, &quot;sourceId&quot;: &quot;…&quot;, &quot;values&quot;: { … } }"></textarea></div>
+          <div class="form-actions"><button id="previewLegacyBtn" class="primary" type="button">Xem trước nhập</button><button id="clearLegacyBtn" type="button">Xóa bản xem trước</button></div>
+          <div id="legacyPreview" class="review" hidden></div>
+          <div id="legacyRaw" hidden></div>
+        </div>
+      </section>
+
+      <section id="conflictsPanel" class="panel" aria-labelledby="conflictsTitle" hidden>
+        <div class="panel-head"><div><h2 id="conflictsTitle">Mục cần đối chiếu</h2><p>Chọn local, remote hoặc cả hai; không tự ghi đè xung đột.</p></div></div>
+        <div class="panel-body"><div id="conflictsList" class="list"></div></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<div id="toast" class="toast" hidden role="status"></div>
+<script type="module" src="./sync/dashboard.mjs"></script>
+</body>
+</html>

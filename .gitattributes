@@ -1,0 +1,2 @@
+# Preserve the existing CRLF flashcard page without rewriting the embedded bank.
+flashcards.html whitespace=cr-at-eol

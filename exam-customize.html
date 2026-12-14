@@ -190,6 +190,7 @@
   </main>
 </div>
 
+<script src="./sync/bridge.js"></script>
 <script>
 let QUESTIONS = [];
 let BY_ID = new Map();
@@ -205,12 +206,19 @@ let examIndex = 0;
 let answers = {};
 let submitted = false;
 let reviewMode = "wrong";
+let customAttempt = null;
 
 try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  const saved = JSON.parse(GPLX.getItem(STORAGE_KEY) || "null");
   if (saved && Array.isArray(saved.selectedIds)) selectedIds = saved.selectedIds.map(Number).filter(Number.isInteger);
 } catch {}
-function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ selectedIds })); } catch {} }
+function persist() {
+  try {
+    const value = JSON.stringify({ selectedIds });
+    GPLX.setItem(STORAGE_KEY, value);
+
+  } catch {}
+}
 function selectedQuestions() { return selectedIds.map((id) => BY_ID.get(id)).filter(Boolean); }
 function matches(q) {
   const chapterMatch = chapter === "all" ? true : chapter === "critical" ? q.critical : q.chapter === chapter;
@@ -243,7 +251,22 @@ function showNotice(text) { const el = $("#selectionNotice"); el.textContent = t
 function addQuestion(id) { if (!selectedIds.includes(id)) { selectedIds.push(id); persist(); renderSelection(); showNotice(`Đã thêm câu ${id} vào đề.`); } }
 function removeQuestion(id) { selectedIds = selectedIds.filter((x) => x !== id); persist(); renderSelection(); }
 function enterBuilder() { submitted = false; $("#builderView").style.display = "block"; $("#examView").style.display = "none"; $("#resultView").style.display = "none"; renderSelection(); }
-function enterExam() { if (!selectedIds.length) return showNotice("Bạn chưa chọn câu nào."); examIndex = 0; answers = {}; submitted = false; $("#builderView").style.display = "none"; $("#examView").style.display = "block"; $("#resultView").style.display = "none"; renderExam(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function enterExam(parentId = null) {
+  if (!selectedIds.length) return showNotice("Bạn chưa chọn câu nào.");
+  examIndex = 0; answers = {}; submitted = false;
+  $("#builderView").style.display = "none"; $("#examView").style.display = "block"; $("#resultView").style.display = "none";
+  customAttempt = GPLX.createAttempt({ mode: "custom", order: selectedIds, retry: !!parentId, parentId });
+  syncCustomAttempt();
+  renderExam(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function syncCustomAttempt() {
+  if (!customAttempt) return;
+  customAttempt.order = selectedIds.slice();
+  customAttempt.answers = { ...answers };
+  customAttempt.idx = examIndex;
+  customAttempt.submitted = submitted;
+  GPLX.recordAttempt(customAttempt);
+}
 function renderExam() {
   const selected = selectedQuestions(), q = selected[examIndex];
   if (!q) return enterBuilder();
@@ -283,7 +306,7 @@ function renderResult() {
   reviewMode = "wrong";
   document.querySelectorAll("[data-review-mode]").forEach((button) => button.addEventListener("click", () => { reviewMode = button.dataset.reviewMode; renderReviewList(); }));
   renderReviewList();
-  $("#reviewExamBtn").onclick = () => { submitted = false; examIndex = 0; $("#resultView").style.display = "none"; $("#examView").style.display = "block"; renderExam(); };
+  $("#reviewExamBtn").onclick = () => enterExam(customAttempt.id);
   $("#editExamBtn").onclick = enterBuilder;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -295,13 +318,13 @@ document.addEventListener("click", (event) => {
   if (action === "toggle-add") addQuestion(id);
   else if (action === "remove") removeQuestion(id);
   else if (action === "clear") { selectedIds = []; persist(); renderSelection(); }
-  else if (action === "answer") { const q = selectedQuestions()[examIndex]; answers[q.id] = id; renderExam(); }
-  else if (action === "exam-prev") { examIndex--; renderExam(); }
-  else if (action === "exam-next") { examIndex++; renderExam(); }
-  else if (action === "submit-exam") { submitted = true; renderResult(); }
+  else if (action === "answer") { const q = selectedQuestions()[examIndex]; answers[q.id] = id; syncCustomAttempt(); renderExam(); }
+  else if (action === "exam-prev") { examIndex--; syncCustomAttempt(); renderExam(); }
+  else if (action === "exam-next") { examIndex++; syncCustomAttempt(); renderExam(); }
+  else if (action === "submit-exam") { submitted = true; syncCustomAttempt(); renderResult(); }
 });
 $("#clearBtn").dataset.action = "clear";
-$("#startBtn").addEventListener("click", enterExam);
+$("#startBtn").addEventListener("click", () => enterExam());
 $("#backToBuilderBtn").addEventListener("click", enterBuilder);
 async function loadQuestions() {
   try {
@@ -309,6 +332,16 @@ async function loadQuestions() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     QUESTIONS = await response.json();
     BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const opened = GPLX.takeOpen('custom');
+    if (opened && opened.order.every(id => BY_ID.has(id))) {
+      customAttempt = opened;
+      selectedIds = opened.order.slice(); answers = { ...opened.answers };
+      examIndex = opened.idx; submitted = opened.submitted;
+      $('#builderView').style.display = 'none';
+      if (submitted) renderResult();
+      else { $('#examView').style.display = 'block'; renderExam(); }
+      return;
+    }
     selectedIds = selectedIds.filter((id) => BY_ID.has(id));
     enterBuilder();
   } catch (error) {

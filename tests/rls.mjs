@@ -1,0 +1,26 @@
+// Run with node tests/rls.mjs after installing @electric-sql/pglite locally.
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db = new PGlite();
+const a='00000000-0000-4000-8000-000000000001', b='00000000-0000-4000-8000-000000000002';
+await db.exec(`create role anon; create role authenticated; create schema auth;
+  create table auth.users(id uuid primary key); insert into auth.users values ('${a}'),('${b}');
+  create function auth.uid() returns uuid language sql stable as $$ select current_setting('gplx.uid',true)::uuid $$;
+  grant usage on schema auth to authenticated,anon;`);
+const migration=readFileSync(new URL('../supabase/migrations/202612140001_quiz_sync.sql',import.meta.url),'utf8');
+await db.exec(migration);
+const doc={attempts:{},sets:{},receipts:{},marks:{learned:{},selected:{}}};
+const read=()=>db.query('select * from public.gplx_progress_v1').then(x=>x.rows);
+const save=(rev,d=doc)=>db.query('select public.gplx_save_v1($1,$2::jsonb) as version',[rev,JSON.stringify(d)]).then(x=>x.rows[0].version);
+await db.exec('set role anon');
+await assert.rejects(read,/permission denied/); await assert.rejects(save(0),/permission denied/);
+await db.exec(`set role authenticated; set gplx.uid='${a}'`);
+await assert.rejects(db.exec('delete from public.gplx_progress_v1'),/permission denied/);
+await assert.rejects(db.exec('update public.gplx_progress_v1 set revision=0'),/permission denied/);
+await assert.rejects(save(0,{}));
+assert.equal(Number(await save(0)),1);assert.equal(Number(await save(0)),0);assert.equal(Number(await save(1)),2);
+assert.deepEqual((await read())[0].doc,doc);
+await db.exec(`set gplx.uid='${b}'`);assert.equal((await read()).length,0);assert.equal(Number(await save(1)),0);assert.equal(Number(await save(0)),1);
+assert.equal((await read())[0].user_id,b);await db.exec(`set gplx.uid='${a}'`);assert.equal((await read()).length,1);assert.equal(Number((await read())[0].revision),2);
+await db.close();console.log('PASS: anonymous denied, isolated A/B, no raw mutation, stale revision rejected, malformed doc rejected, readback');
