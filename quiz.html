@@ -489,10 +489,10 @@ function renderResult() {
 }
 
 // ---------- hành động ----------
-function startQuiz(ids) {
+function startQuiz(ids, retry = false) {
   clearTimeout(autoTimer);
   S = {
-    order: ids,
+    order: ids, retry,
     answers: {},
     idx: 0,
     submitted: false,
@@ -512,7 +512,10 @@ function pick(id) {
   if (S.auto !== false && S.idx < S.order.length - 1) {
     const at = S.idx;
     clearTimeout(autoTimer);
-    autoTimer = setTimeout(() => { if (S && S.idx === at && view === "quiz") go(at + 1); }, isCorrect ? 600 : 1200);
+    const delay = S.retry ? (isCorrect ? 3500 : 5000) : (isCorrect ? 1500 : 3000);
+    autoTimer = setTimeout(() => {
+      if (S && S.auto !== false && !S.submitted && S.idx === at && view === "quiz") go(at + 1);
+    }, delay);
   }
 }
 function go(i) {
@@ -684,12 +687,13 @@ document.addEventListener("click", (e) => {
   else if (act === "jump") { setDrawer(false); go(+t.dataset.i); }
   else if (act === "goto") { S.idx = +t.dataset.i; save(); renderQuestion(); }
   else if (act === "retry") {
-    startQuiz(S.order.filter((id) => S.answers[id] !== BY_ID.get(id).pdf_correct_option));
+    // Dành thêm thời gian xem đáp án trong lượt làm lại.
+    startQuiz(S.order.filter((id) => S.answers[id] !== BY_ID.get(id).pdf_correct_option), true);
   }
   else if (act === "new") { S = null; save(); renderSetup(); }
 });
 document.addEventListener("change", (e) => {
-  if (e.target.id === "auto") { S.auto = e.target.checked; save(); }
+  if (e.target.id === "auto") { S.auto = e.target.checked; if (!S.auto) clearTimeout(autoTimer); save(); }
   else if (e.target.id === "sound") { S.sound = e.target.checked; save(); }
   else if (e.target.id === "optNoMoto") setSkipMoto(e.target.checked);
 });

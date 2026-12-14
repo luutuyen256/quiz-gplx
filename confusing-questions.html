@@ -72,6 +72,11 @@
   .method-note { margin-top: 30px; padding: 14px 16px; color: var(--text-muted); border-left: 3px solid var(--accent-gold); background: var(--surface); font-size: .78rem; }
   @media (max-width: 820px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .filters { grid-template-columns: 1fr 1fr; } .filters input { grid-column: 1 / -1; } .filter-count { min-width: 0; } }
   @media (max-width: 560px) { .container { padding-inline: 14px; } .law-tag { flex-basis: 100%; } .stats-grid { grid-template-columns: 1fr 1fr; } .filters { grid-template-columns: 1fr; } .filters input { grid-column: auto; } .group-summary { grid-template-columns: auto minmax(0, 1fr); } .group-meta { grid-column: 2; } .question-grid { grid-template-columns: 1fr; } }
+  mark { background:#ffe395; color:#422c00; padding:0 .08em; border-radius:.2em; font-weight:700; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  mark.answer-key { background:#a5ebcb; color:#073927; }
+  .focus-note { margin:0 0 .8rem; font-size:.92rem; line-height:1.55; color:var(--text-muted); }
+  .hero a, .topic-link { color:inherit; text-underline-offset:.2em; }
+  .topic-link { display:inline-block; padding:.75rem 0 .25rem; font-size:.94rem; font-weight:600; }
 </style>
 </head>
 <body>
@@ -86,7 +91,8 @@
 <main class="container">
   <section class="hero">
     <h1>Những câu hỏi gần giống nhau cần học theo nhóm</h1>
-    <p>Trang này gom các câu có <strong>cùng mẫu hỏi</strong> hoặc <strong>cấu trúc rất gần nhau</strong>. Hãy mở từng nhóm để đối chiếu toàn bộ đề, hình minh họa và đáp án đúng — vì chỉ nhớ vài từ khóa thường chưa đủ để phân biệt.</p>
+    <p>Đọc <mark>từ khóa trong đề</mark>, rồi đối chiếu với <mark class="answer-key">ý chính của đáp án</mark>. Nếu lời hỏi giống nhau, hãy so hình hoặc từng phương án.</p>
+    <p>Một số câu cũng có trong <a href="confusable.html">13 chủ đề có giải thích và audio</a>, chẳng hạn câu 14, 92 và 327.</p>
   </section>
   <section class="stats-grid" aria-label="Thống kê">
     <div class="stat-card"><div class="stat-label">Tổng ngân hàng</div><div class="stat-value" id="statQuestions">—</div><div class="stat-note">câu hỏi</div></div>
@@ -106,6 +112,7 @@
   </section>
   <p class="method-note"><strong>Cách gom nhóm:</strong> chuẩn hóa dấu tiếng Việt, so sánh nội dung prompt bằng độ giống chuỗi và tỷ lệ từ trùng nhau. Đây là danh sách hỗ trợ ôn tập, không thay thế việc đọc hình và kiểm tra đáp án trong bộ câu hỏi gốc.</p>
 </main>
+<script src="question-focus.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '\"':'&quot;' }[c]));
@@ -128,6 +135,13 @@ function renderStats(stats) {
   $('#statSame').textContent = stats.same_stem_groups;
   $('#statFlagged').textContent = stats.flagged_questions;
 }
+const topics = {
+  N008: ['dung-do', 'Dừng xe và đỗ xe'],
+  N015: ['co-gioi-tho-so', 'Xe cơ giới và xe thô sơ'],
+  N017: ['con-ma-tuy', 'Nồng độ cồn và ma túy'],
+  N022: ['nhuong-duong', 'Nhường đường tại nơi giao nhau'],
+  N035: ['bien-chan-le', 'Cấm đỗ ngày chẵn, ngày lẻ']
+};
 function renderGroups() {
   const filtered = GROUPS.filter(matchesGroup);
   $('#groupCount').textContent = `${filtered.length}/${GROUPS.length} nhóm`;
@@ -136,11 +150,21 @@ function renderGroups() {
     const badge = group.type === 'same-stem' ? '<span class="badge same">CÙNG MẪU</span>' : '<span class="badge near">GẦN GIỐNG</span>';
     const cards = qs.map((q) => {
       const images = q.images?.length ? `<div class="question-images">${q.images.map((im) => `<img loading="lazy" src="${esc(im.file)}" alt="Hình minh họa câu ${q.id}">`).join('')}</div>` : '';
-      const options = q.options.map((o) => `<div class="option ${o.id === q.pdf_correct_option ? 'correct' : ''}"><b>${o.id}.</b><span>${esc(o.text)}</span>${o.id === q.pdf_correct_option ? '<span class="correct-label">ĐÚNG</span>' : ''}</div>`).join('');
-      return `<article class="question-card"><div class="question-card-head"><span class="question-id">Câu ${q.id}</span><span class="question-chapter">${CHAPTERS[q.chapter] || q.chapter}${q.critical ? ' · ⚠ điểm liệt' : ''}</span></div><p class="question-prompt">${esc(q.prompt)}</p>${images}<div class="options">${options}</div></article>`;
+      const options = q.options.map((o) => {
+        const correct = o.id === q.pdf_correct_option;
+        const text = correct ? questionFocus.answer(group.id, o.text, esc) : esc(o.text);
+        return `<div class="option ${correct ? 'correct' : ''}"><b>${o.id}.</b><span>${text}</span>${correct ? '<span class="correct-label">ĐÚNG</span>' : ''}</div>`;
+      }).join('');
+      const prompt = questionFocus.prompt(group.id, q.prompt, esc);
+      const note = questionFocus.note(group.id, q);
+      return `<article class="question-card"><div class="question-card-head"><span class="question-id">Câu ${q.id}</span><span class="question-chapter">${CHAPTERS[q.chapter] || q.chapter}${q.critical ? ' · ⚠ điểm liệt' : ''}</span></div><p class="question-prompt">${prompt}</p>${note ? `<p class="focus-note">${esc(note)}</p>` : ''}${images}<div class="options">${options}</div></article>`;
     }).join('');
     const open = index < 2 || Boolean(search);
-    return `<details class="group-card" ${open ? 'open' : ''}><summary class="group-summary"><span class="group-code">${group.id}</span><span class="group-title">${badge}${esc(group.label)}<span class="group-note">${esc(group.note)}</span></span><span class="group-meta">${qs.length} câu · ${group.score.toFixed(2)}</span></summary><div class="group-body"><div class="question-grid">${cards}</div></div></details>`;
+    const topic = topics[group.id];
+    const link = topic ? `<a class="topic-link" href="confusable.html#${topic[0]}">Xem mẹo: ${esc(topic[1])} →</a>` : '';
+    const note = group.type === 'same-stem' && !qs.some(q => q.images?.length)
+      ? 'Đề giống hệt nhau. So từng phương án trước khi chọn.' : group.note;
+    return `<details class="group-card" ${open ? 'open' : ''}><summary class="group-summary"><span class="group-code">${group.id}</span><span class="group-title">${badge}${esc(group.label)}<span class="group-note">${esc(note)}</span></span><span class="group-meta">${qs.length} câu · ${group.score.toFixed(2)}</span></summary><div class="group-body"><div class="question-grid">${cards}</div>${link}</div></details>`;
   }).join('') : '<div class="empty-state"><strong>Không tìm thấy nhóm phù hợp</strong>Thử từ khóa khác hoặc đổi bộ lọc.</div>';
 }
 async function load() {
