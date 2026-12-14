@@ -198,7 +198,7 @@
   function showStatus() {
     var state = app?.state?.();
     var status = saveError || state?.status || 'Chỉ trên máy';
-    link.textContent = saveError ? '⚠ Chưa lưu' : !state?.user ? 'Chỉ lưu trên máy · Kết nối' : status.length > 24 ? '⚠ Xem tiến độ' : status;
+    link.textContent = saveError ? '⚠ Chưa lưu' : !state?.user ? 'Chỉ trên máy · Hồ sơ' : status === 'Đã đồng bộ' ? 'Đã lưu' : ['Đang chờ đồng bộ','Đang kiểm tra…'].includes(status) ? 'Đang lưu…' : '⚠ Chưa đồng bộ';
     link.title = 'Tiến độ của tôi · ' + status;
     link.setAttribute('aria-label',link.title);
     var host = bar?.querySelector('.bar-tools') || bar || document.querySelector('.bar, #builderView, .topbar');

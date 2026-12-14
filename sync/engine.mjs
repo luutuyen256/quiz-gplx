@@ -2,7 +2,7 @@ import AuthClient from './vendor/auth.mjs';
 import {url,publishable} from './config.mjs';
 import {access} from './store.mjs';
 import {repository,same} from './cloud.mjs';
-import {openPersonal,forgetPersonal} from './personal.mjs';
+import {openPersonal,forgetPersonal,connectProfile} from './personal.mjs';
 import {capture,preview,apply} from './legacy.mjs';
 import {merge,resolve,validateDoc,emptyDoc} from './merge.mjs';
 import {bank,visual} from './bank.mjs';
@@ -133,10 +133,17 @@ async function init(){
   window.addEventListener('hashchange',()=>{
     if(location.hash.startsWith('#personal='))location.reload();
   });
-  const personal=await openPersonal();
+  const openingLink=location.hash.startsWith('#personal=');
+  let personal;
+  try { personal=await openPersonal(); }
+  catch(error){
+    if(!openingLink || location.hash.startsWith('#personal='))throw error;
+    app.linkError='Không mở được liên kết. Hãy kiểm tra mạng và mã hồ sơ. Tiến độ hiện tại vẫn được giữ.';
+    personal=await openPersonal();
+  }
   if(personal){
     cloud=personal;
-    await activate({user:{id:'personal'}});
+    await activate({user:{id:personal.id}});
   }else{
     const {data,error}=await auth.getSession();
     if(error)throw Error('Không đọc được phiên đăng nhập.');
@@ -155,6 +162,18 @@ function openAttempt(a){
 const ready=init();
 export const app={
   ready, sync,
+  async connect(code,create=false){
+    await ready;
+    assertActive('guest');
+    const initial=create?check((await access('guest')).doc):null;
+    assertActive('guest');
+    const profile=await connectProfile(code,initial);
+    sessionStorage.removeItem('gplx-v2-open');
+    cloud=profile;
+    await activate({user:{id:profile.id}});
+    await sync();
+  },
+  profileCode(){assertActive(scope);return cloud.code?.()??null;},
   async newOrder(pool,count){
     const account=scope;
     if(user && navigator.onLine)await sync().catch(()=>{});
@@ -173,8 +192,11 @@ export const app={
   async sendOtp(email){const {error}=await auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error)throw Error('Không gửi được mã. Kiểm tra tài khoản và cấu hình email.');},
   verifyOtp(email,token){return sign(auth.verifyOtp({email,token,type:'email'}));},
   async logout(){
-    if(scope==='personal'){
-      if(row?.pending)throw Error('Hãy đồng bộ xong trước khi ngắt kết nối.');
+    if(cloud!==legacyCloud){
+      const id=scope;
+      assertActive(id);
+      if(row?.pending || conflicts.length || (await access(id)).pending)throw Error('Hãy đồng bộ xong trước khi ngắt kết nối.');
+      assertActive(id);
       forgetPersonal();cloud=legacyCloud;
     }else{
       const {error}=await auth.signOut({scope:'local'});

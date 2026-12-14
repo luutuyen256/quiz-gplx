@@ -57,14 +57,15 @@ with sync_playwright() as pw:
     second.goto('about:blank')
     for device in (first,second):
         device.goto(base+'progress.html#personal='+personal_key)
-        device.locator('#syncStatus').filter(has_text='Đã đồng bộ').wait_for()
-        assert not device.evaluate('location.hash') and not device.locator('input[type=password]').count()
+        device.locator('#syncStatus').filter(has_text='Đã lưu').wait_for()
+        assert not device.evaluate('location.hash') and not device.locator('input[type=password]:visible').count()
         device.reload();device.evaluate("async()=>{window.api=(await import('./sync/engine.mjs')).app;await api.ready;await api.sync()}")
         assert device.evaluate('api.state().user.id')=='personal'
         assert personal_key not in device.evaluate('JSON.stringify(api.state())')
     first.evaluate('api.mark("learned",25,true)');first.evaluate('api.sync()');second.evaluate('api.sync()')
     assert second.evaluate('api.state().doc.marks.learned[25]')
     assert a.evaluate('api.state().user') is None
+    second.once('dialog',lambda dialog: dialog.accept())
     second.locator('#logoutBtn').click();second.wait_for_function('!api.state().user');second.reload()
     second.wait_for_function("document.querySelector('#syncStatus').textContent==='Chỉ trên máy'")
     first.close();second.close()
@@ -73,11 +74,12 @@ with sync_playwright() as pw:
     broken=dict(good['doc'],attempts={'invalid':{}})
     rows['personal']={'revision':good['revision'],'doc':broken}
     recovery=new();recovery.goto(base+'progress.html#personal='+personal_key)
-    recovery.locator('#syncStatus').filter(has_text='Bản trên máy chủ không hợp lệ').wait_for()
+    recovery.locator('#accountInfo').filter(has_text='Bản trên máy chủ không hợp lệ').wait_for()
+    recovery.locator('#backupTitle').click()
     assert recovery.locator('#accountExportBtn').is_visible()
     assert not recovery.evaluate('location.hash') and rows['personal']['doc']==broken
     rows['personal']=good;recovery.reload()
-    recovery.locator('#syncStatus').filter(has_text='Đã đồng bộ').wait_for()
+    recovery.locator('#syncStatus').filter(has_text='Đã lưu').wait_for()
     assert recovery.evaluate("async()=> (await import('./sync/engine.mjs')).app.state().doc.marks.learned[25]")
     recovery.close();rows.pop('personal')
     a.evaluate('''()=>{localStorage.setItem('gplx-selected-ids','[14,92]');localStorage.setItem('dummy-secret','forbidden')}''')
@@ -99,6 +101,7 @@ with sync_playwright() as pw:
     b.evaluate('pick(1);go(2);pick(1);submit()');b.wait_for_function('Object.values(GPLX.state().doc.attempts).some(a=>a.submitted)');b.evaluate('GPLX.ready.then(x=>x.sync())')
     enter(a,'progress.html');a.evaluate('api.sync()');assert a.evaluate('Object.values(api.state().doc.attempts).filter(a=>a.submitted).length')==1
     a.evaluate("localStorage.setItem('gplx-quiz-v1',JSON.stringify({order:[14,15],answers:{14:1},idx:0,submitted:false}))")
+    a.locator('#backupTitle').click()
     a.locator('#previewDeviceBtn').click();a.wait_for_selector('#applyLegacyBtn');assert a.locator('#legacyPreview select').first.input_value()==''
     a.locator('#legacyPreview select').first.select_option('split');a.locator('#applyLegacyBtn').click();a.wait_for_function('Object.keys(api.state().doc.attempts).length===2');a.evaluate('api.sync()')
     assert a.evaluate('JSON.parse(localStorage.getItem("gplx-quiz-v1")).answers[14]===1');assert a.evaluate('document.documentElement.scrollWidth<=innerWidth')

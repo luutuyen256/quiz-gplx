@@ -21,6 +21,11 @@ select, input, textarea, .badge { max-width: 100%; }
 .panel-head h2, .panel-head h3 { margin: 0; color: var(--text-strong); font-size: 1.02rem; }
 .panel-head p { margin: 4px 0 0; color: var(--text-muted); font-size: .82rem; }
 .panel-body { padding: 16px 20px 20px; }
+.profile { margin-bottom: 18px; }
+#profileGuest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+#backupTitle { padding: 16px 20px; cursor: pointer; font-weight: 600; }
+#manualCopy { margin-top: 10px; }
+#accountInfo { overflow-wrap: anywhere; color: var(--warn); }
 .status-line { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--text-muted); font-size: .84rem; }
 .status-line strong { color: var(--text-strong); }
 .badge { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); font-size: .74rem; }

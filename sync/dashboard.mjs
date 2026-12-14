@@ -60,14 +60,18 @@ function renderStatus() {
   const status = CURRENT.status || 'Chỉ trên máy';
   const cls = !loggedIn ? '' : status === 'Đã đồng bộ' ? 'ok' : 'warn';
   $('syncStatus').className = `badge ${cls}`.trim();
-  $('syncStatus').textContent = status;
-  const profile = CURRENT.user?.id === 'personal' ? 'Hồ sơ mặc định' : CURRENT.user?.email || 'Hồ sơ cũ';
+  const saving = status === 'Đang chờ đồng bộ' || status === 'Đang kiểm tra…';
+  $('syncStatus').textContent = status.startsWith('Không thể lưu') ? 'Chưa lưu' : !loggedIn ? 'Chỉ trên máy' : cls === 'ok' ? 'Đã lưu' : saving ? 'Đang lưu…' : 'Chưa đồng bộ';
+  const coded = loggedIn && (CURRENT.user.id === 'personal' || CURRENT.user.id.startsWith('profile-'));
+  const profile = CURRENT.user?.id.startsWith('profile-') ? `Hồ sơ ${CURRENT.user.id.slice(8,14)}` : CURRENT.user?.email || 'Hồ sơ cũ';
   $('overviewSubtitle').textContent = loggedIn
     ? `${profile} · ${CURRENT.device}`
-    : 'Đang lưu trên máy. Mở liên kết riêng một lần để dùng chung tiến độ trên các thiết bị.';
-  $('accountSubtitle').textContent = loggedIn ? 'Tự đồng bộ khi có mạng.' : 'Bạn vẫn có thể làm bài và sao lưu trên máy này.';
-  $('accountInfo').textContent = loggedIn ? profile : 'Chưa kết nối';
-  $('syncBtn').disabled = !loggedIn;
+    : 'Tiến độ trên máy này';
+  $('accountSubtitle').textContent = loggedIn ? `${profile} · Tự lưu sau mỗi đáp án khi có mạng.` : 'Bài chỉ lưu trên máy này. Dùng mã để học tiếp trên máy khác, không cần tài khoản.';
+  $('accountInfo').textContent = (cls === 'warn' && !saving) || status.startsWith('Không thể lưu') ? status : '';
+  $('profileGuest').hidden = loggedIn;
+  $('copyCode').hidden = $('codeHint').hidden = !coded;
+  $('syncBtn').hidden = $('importGuestBtn').hidden = !loggedIn;
   $('authLoggedIn').hidden = !loggedIn;
   $('accountExportBtn').hidden = !loggedIn;
   if (document.activeElement !== $('deviceName')) $('deviceName').value = CURRENT.device || '';
@@ -218,6 +222,36 @@ async function callAction(action, successMessage) {
 }
 
 function bindEvents() {
+  async function connect(create) {
+    const controls = $('profileGuest').querySelectorAll('button,input');
+    controls.forEach(control => control.disabled = true);
+    $('accountInfo').textContent = create ? 'Đang tạo hồ sơ…' : 'Đang mở hồ sơ…';
+    try {
+      await app.connect($('profileInput').value, create);
+      showToast(create ? 'Đã tạo hồ sơ. Hãy sao chép và cất mã ngay.' : 'Đã mở hồ sơ.', 'ok');
+    } catch (error) {
+      $('accountInfo').textContent = error instanceof TypeError || error.name === 'TimeoutError' ? 'Không kết nối được. Hãy kiểm tra mạng và thử lại.' : error.message;
+    } finally {
+      controls.forEach(control => control.disabled = false);
+    }
+  }
+  $('createProfile').onclick = () => connect(true);
+  $('openProfile').onsubmit = event => { event.preventDefault(); connect(false); };
+  $('hideCode').onclick = () => { $('visibleCode').value = ''; $('manualCopy').hidden = true; };
+  $('copyCode').onclick = () => callAction(async () => {
+    const code = app.profileCode();
+    if (!code) throw Error('Hãy tải lại trang để kiểm tra hồ sơ.');
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast('Đã sao chép mã. Hãy cất ở nơi riêng tư.', 'ok');
+    } catch {
+      if (code !== app.profileCode()) return;
+      $('manualCopy').hidden = false;
+      $('visibleCode').value = code;
+      $('visibleCode').select();
+      showToast('Hãy sao chép mã đang được chọn rồi bấm Ẩn mã.');
+    }
+  });
   $('retryFilter').addEventListener('change', renderAll);
   $('syncBtn').addEventListener('click', () => callAction(() => app.sync(), 'Đã yêu cầu đồng bộ.'));
   $('guestExportBtn').addEventListener('click', () => downloadJson('gplx-guest-document.json', CURRENT.guestDoc || {}));
@@ -240,8 +274,12 @@ function bindEvents() {
     showToast(`Đã đọc ${file.name}. Bấm “Xem trước nhập” để kiểm tra.`);
   });
 
-  $('importGuestBtn').addEventListener('click', () => callAction(() => app.importGuest(), 'Đã yêu cầu nhập dữ liệu khách vào tài khoản.'));
-  $('logoutBtn').addEventListener('click', () => callAction(() => app.logout(), 'Đã ngắt kết nối máy này.'));
+  $('importGuestBtn').onclick = () => {
+    if (confirm('Gộp bài đã làm trên máy khi chưa mở hồ sơ vào hồ sơ hiện tại?')) callAction(() => app.importGuest(), 'Đã gộp bài trên máy.');
+  };
+  $('logoutBtn').onclick = () => {
+    if (confirm($('copyCode').hidden ? 'Đăng xuất trên máy này?' : 'Bạn đã cất mã chưa? Sau khi ngắt kết nối, bạn cần mã để mở lại hồ sơ này.')) callAction(() => app.logout(), 'Đã ngắt kết nối. Bạn có thể nhập mã khác.');
+  };
   $('saveDeviceBtn').addEventListener('click', () => callAction(() => app.setDevice($('deviceName').value.trim()), 'Đã lưu tên thiết bị.'));
   document.addEventListener('click', async (event) => {
     const target = event.target.closest('button');
@@ -273,11 +311,17 @@ async function init() {
     ]);
     QUESTIONS = Array.isArray(questions) ? questions : [];
     CURRENT = app.state();
+    if (app.linkError) showNotice(app.linkError);
     renderAll();
     app.subscribe(() => {
       try {
         const next = app.state();
-        if (CURRENT.user?.id !== next.user?.id) $('clearLegacyBtn').click();
+        if (CURRENT.user?.id !== next.user?.id) {
+          $('clearLegacyBtn').click();
+          $('hideCode').click();
+          $('profileInput').value = '';
+          showNotice('');
+        }
         CURRENT = next;
         renderAll();
       } catch (error) {
